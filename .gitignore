@@ -1,17 +1,14 @@
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-*.egg-info/
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
 
 # IDE / OS
 .idea/
 .vscode/
 .DS_Store
 
-# Reports: only the committed sample run is kept
+# Reports from local runs. Only the committed sample run is kept.
 reports/*
 !reports/sample/
 !reports/sample/**

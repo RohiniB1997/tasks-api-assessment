@@ -1,2 +1,0 @@
-# Runtime dependencies of the API stub only.
-graphql-core==3.3.2

@@ -1,0 +1,26 @@
+{
+  "name": "tasks-api-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contract test suite and local stub for the Workflow Tasks GraphQL API",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "stub": "tsx stub/src/server.ts",
+    "test": "tsx scripts/run-suite.ts",
+    "test:repeat": "tsx scripts/run-suite.ts --runs 3",
+    "test:only": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "graphql": "^17.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
