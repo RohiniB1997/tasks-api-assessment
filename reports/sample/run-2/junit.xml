@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="187" failures="0" errors="0" time="1.86363052">
+    <testsuite name="tests/authorization.test.ts" timestamp="2026-12-01T23:21:44.910Z" hostname="vm" tests="27" failures="0" errors="0" skipped="0" time="0.21968618">
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; pool [a-user1, a-user2]: first pool member -&gt; allowed=true" time="0.003438535">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; pool [a-user1, a-user2]: second pool member -&gt; allowed=true" time="0.003590793">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; pool [a-user1, a-user2]: user outside the pool -&gt; allowed=false" time="0.005470355">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; pool [a-user1, a-user2]: admin outside the pool (admin is not in… -&gt; allowed=false" time="0.005418705">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; pool [a-user1, a-user2]: the creator (admin, not in pool) -&gt; FORBIDDEN" time="0.006006459">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; empty pool: a user may claim" time="0.003351707">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CLAIM: a user in assigneePool, or any tenant user when the pool is empty &gt; empty pool: an admin may claim" time="0.004343812">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="SUBMIT_FOR_REVIEW: the assignee only &gt; the assignee -&gt; allowed=true" time="0.008194266">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="SUBMIT_FOR_REVIEW: the assignee only &gt; the other pool member -&gt; allowed=false" time="0.007161744">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="SUBMIT_FOR_REVIEW: the assignee only &gt; a user outside the pool -&gt; allowed=false" time="0.007444894">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="SUBMIT_FOR_REVIEW: the assignee only &gt; an admin who is also the creator -&gt; allowed=false" time="0.007523419">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="COMPLETE: the assignee only &gt; the assignee -&gt; allowed=true" time="0.010681525">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="COMPLETE: the assignee only &gt; the other pool member -&gt; allowed=false" time="0.008897308">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="COMPLETE: the assignee only &gt; a user outside the pool -&gt; allowed=false" time="0.04473508">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="COMPLETE: the assignee only &gt; an admin who is also the creator -&gt; allowed=false" time="0.014317898">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from Open: the creator (a user) -&gt; allowed=true" time="0.00323526">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from Open: an admin who is not the creator -&gt; allowed=true" time="0.003169581">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from Open: the assignee -&gt; allowed=false" time="0.005426724">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from Open: another pool member -&gt; allowed=false" time="0.005205014">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InProgress: the creator (a user) -&gt; allowed=true" time="0.005270136">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InProgress: an admin who is not the creator -&gt; allowed=true" time="0.005123687">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InProgress: the assignee -&gt; allowed=false" time="0.007038727">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InProgress: another pool member -&gt; allowed=false" time="0.007142835">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InReview: the creator (a user) -&gt; allowed=true" time="0.006943671">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InReview: an admin who is not the creator -&gt; allowed=true" time="0.008739123">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InReview: the assignee -&gt; allowed=false" time="0.009836704">
+        </testcase>
+        <testcase classname="tests/authorization.test.ts" name="CANCEL: the creator or an admin &gt; from InReview: another pool member -&gt; allowed=false" time="0.009237116">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/check-order.test.ts" timestamp="2026-12-01T23:21:44.921Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="0.107462501">
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; unknown event on an unknown task -&gt; BAD_REQUEST" time="0.002653356">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; unknown event on another tenant&apos;s task -&gt; BAD_REQUEST" time="0.002497287">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; unknown event on a Done task -&gt; BAD_REQUEST" time="0.002490534">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; event in lower case -&gt; BAD_REQUEST" time="0.002642817">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; event missing -&gt; BAD_REQUEST" time="0.002578479">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; taskId missing -&gt; BAD_REQUEST" time="0.00609699">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="input validity is checked first &gt; taskId null -&gt; BAD_REQUEST" time="0.002537185">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="existence is checked before state and permission &gt; unknown task with a valid event -&gt; NOT_FOUND" time="0.002389288">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="existence is checked before state and permission &gt; another tenant&apos;s task, by an admin who could cancel it in their own tenant -&gt; NOT_FOUND" time="0.002405368">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="existence is checked before state and permission &gt; another tenant&apos;s Done task with an event the state forbids -&gt; NOT_FOUND, not CONFLICT" time="0.002773091">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="state is checked before permission &gt; COMPLETE on a Done task by someone who is not the assignee -&gt; CONFLICT, not FORBIDDEN" time="0.00306">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="state is checked before permission &gt; SUBMIT_FOR_REVIEW on an Open task by a user outside the pool -&gt; CONFLICT" time="0.006874885">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="state is checked before permission &gt; CANCEL on a Canceled task by a user who is neither creator nor admin -&gt; CONFLICT" time="0.055490333">
+        </testcase>
+        <testcase classname="tests/check-order.test.ts" name="state is checked before permission &gt; CLAIM on an InProgress task by a user outside the pool -&gt; CONFLICT" time="0.010299569">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/create-task.test.ts" timestamp="2026-12-01T23:21:44.924Z" hostname="vm" tests="42" failures="0" errors="0" skipped="0" time="0.158488006">
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; creates an Open task owned by the caller, with contract defaults" time="0.003228243">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; stores every provided field" time="0.00239032">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; accepts category BUG" time="0.002043063">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; accepts category REQUEST" time="0.002035937">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; accepts priority LOW" time="0.001874776">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; accepts priority MEDIUM" time="0.001887851">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; accepts priority HIGH" time="0.002065665">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; accepts an admin in the pool (admins are users of the tenant)" time="0.001742155">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; gives each task a new id and a createdAt no earlier than the previous one" time="0.003924768">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: success &gt; a tenant B admin creates a task in tenant B" time="0.002036609">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; accepts 1 character" time="0.002303899">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; accepts 100 characters" time="0.002092945">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; accepts 100 characters plus surrounding spaces" time="0.001777121">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; accepts 1 character plus surrounding spaces" time="0.002391247">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; [assumption] stores the trimmed name: 1 character" time="0.002551572">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; [assumption] stores the trimmed name: 100 characters" time="0.002054418">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; [assumption] stores the trimmed name: 100 characters plus surrounding spaces" time="0.002107754">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; [assumption] stores the trimmed name: 1 character plus surrounding spaces" time="0.002068684">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; rejects empty -&gt; BAD_REQUEST" time="0.002161274">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; rejects only spaces -&gt; BAD_REQUEST" time="0.002469231">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; rejects only whitespace characters -&gt; BAD_REQUEST" time="0.001859506">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; rejects 101 characters -&gt; BAD_REQUEST" time="0.002155117">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: name boundaries (1-100 characters after trimming) &gt; rejects 101 characters with surrounding spaces -&gt; BAD_REQUEST" time="0.001834274">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; name missing" time="0.004351736">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; name null" time="0.002964374">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; name not a string" time="0.003535913">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; category missing" time="0.002322413">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; category not in enum" time="0.002943147">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; category in lower case" time="0.00219192">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; priority not in enum" time="0.002731958">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; priority in lower case" time="0.0027616">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; pool has a tenant B user" time="0.003002871">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; pool mixes own and tenant B users" time="0.032482363">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; pool has an unknown user" time="0.003305628">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; external ref without reference" time="0.003226789">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: invalid input -&gt; BAD_REQUEST &gt; a rejected create does not add a task" time="0.009975777">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: external references are unique per tenant &gt; the same (system, reference) twice in one tenant -&gt; CONFLICT" time="0.004513973">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: external references are unique per tenant &gt; the conflict also applies when the duplicate is one of several refs" time="0.006390794">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: external references are unique per tenant &gt; another tenant may reuse the same pair" time="0.003642916">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: external references are unique per tenant &gt; same system with a different reference, or same reference with a different system, is allowed" time="0.005998352">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: external references are unique per tenant &gt; [assumption] the same pair twice inside one request -&gt; CONFLICT" time="0.002083634">
+        </testcase>
+        <testcase classname="tests/create-task.test.ts" name="createTask: external references are unique per tenant &gt; [assumption] a pair held by a Canceled task is still taken" time="0.005899771">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/pagination.test.ts" timestamp="2026-12-01T23:21:44.936Z" hostname="vm" tests="28" failures="0" errors="0" skipped="0" time="0.844896039">
+        <testcase classname="tests/pagination.test.ts" name="walking every page &gt; first=1: each task exactly once, count equals totalCount, createdAt ascending" time="0.30124153">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="walking every page &gt; first=3: each task exactly once, count equals totalCount, createdAt ascending" time="0.122572552">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="walking every page &gt; first=7: each task exactly once, count equals totalCount, createdAt ascending" time="0.112645713">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="cursor semantics &gt; after=&lt;cursor&gt; starts with the task right after that cursor" time="0.010268756">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="cursor semantics &gt; pages joined together equal one bigger page" time="0.007449512">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="cursor semantics &gt; a task created after the walk started appears on a later page, not twice" time="0.016196555">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="cursor semantics &gt; [assumption] invalid cursor (garbage) -&gt; BAD_REQUEST" time="0.003435834">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="cursor semantics &gt; [assumption] invalid cursor (empty string) -&gt; BAD_REQUEST" time="0.00443413">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; omitting first returns 10 tasks when more exist" time="0.006431378">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first=1 is accepted and caps the page size" time="0.001805082">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first=50 is accepted and caps the page size" time="0.007514156">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first zero (0) -&gt; BAD_REQUEST" time="0.001734865">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first one above the maximum (51) -&gt; BAD_REQUEST" time="0.001809336">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first negative (-1) -&gt; BAD_REQUEST" time="0.001877529">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first very large (1000000) -&gt; BAD_REQUEST" time="0.002185342">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="first: default 10, allowed 1-50 &gt; first that is not an integer -&gt; BAD_REQUEST" time="0.001744904">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="[assumption] filter by state, category, priority &gt; filter { state: &apos;Open&apos; }: every node matches, and walking the pages gives totalCount tasks" time="0.098073557">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="[assumption] filter by state, category, priority &gt; filter { category: &apos;REQUEST&apos; }: every node matches, and walking the pages gives totalCount tasks" time="0.009449571">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="[assumption] filter by state, category, priority &gt; filter { priority: &apos;HIGH&apos; }: every node matches, and walking the pages gives totalCount tasks" time="0.01126254">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="[assumption] filter by state, category, priority &gt; filter { state: &apos;Open&apos;, category: &apos;BUG&apos; }: every node matches, and walking the pages gives totalCount tasks" time="0.082611172">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="[assumption] filter by state, category, priority &gt; invalid filter value -&gt; BAD_REQUEST" time="0.002209082">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; first=2 as token-a-admin -&gt; task-01, task-02; totalCount 7; hasNextPage true (contract example)" time="0.003176675">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; walking tenant A two at a time gives the seed order, task-07 skipped" time="0.01093954">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; default page holds all 7 tenant A tasks and no next page" time="0.002528211">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; tenant B sees exactly one task: task-07" time="0.00305384">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; every tenant A seed task is returned with its seeded values" time="0.004481224">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; [assumption] filter state=Open -&gt; task-01, task-06, task-08 (totalCount counts the filtered set)" time="0.003127381">
+        </testcase>
+        <testcase classname="tests/pagination.test.ts" name="exact seed data (needs the seed reset hook) &gt; the last page has hasNextPage false and its endCursor leads to an empty page" time="0.005428195">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/task-query.test.ts" timestamp="2026-12-01T23:21:44.943Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.083598866">
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; returns seed task task-04 with every field as seeded" time="0.009346863">
+        </testcase>
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; returns seed task task-05 with every field as seeded" time="0.003546581">
+        </testcase>
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; any user of the tenant can read a task they are not involved in" time="0.009200789">
+        </testcase>
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; returns exactly what createTask returned" time="0.006728566">
+        </testcase>
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; returns only the fields that were asked for" time="0.004201273">
+        </testcase>
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; unknown id -&gt; NOT_FOUND" time="0.044647079">
+        </testcase>
+        <testcase classname="tests/task-query.test.ts" name="task(id) &gt; null id -&gt; BAD_REQUEST" time="0.003663271">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/tenant-isolation.test.ts" timestamp="2026-12-01T23:21:44.945Z" hostname="vm" tests="17" failures="0" errors="0" skipped="0" time="0.111665876">
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; task(id): tenant A reads tenant B&apos;s task-07 -&gt; NOT_FOUND" time="0.001898172">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; task(id): tenant A user reads tenant B&apos;s task-07 -&gt; NOT_FOUND" time="0.001621197">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; task(id): tenant B admin reads tenant A&apos;s task-01 -&gt; NOT_FOUND" time="0.001717838">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; task(id): another tenant&apos;s task is indistinguishable from a missing one" time="0.003971615">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; task(id): a task tenant B just created is invisible to tenant A" time="0.004576109">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; tasks: tenant A lists only tenant A tasks (all its seed tasks, never task-07)" time="0.0049584">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; tasks: tenant B lists only tenant B tasks (task-07, none of tenant A)" time="0.002989869">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="reads &gt; tasks: a new task appears in its own tenant&apos;s list only" time="0.013278919">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; transitionTask CLAIM on another tenant&apos;s task by its admin -&gt; NOT_FOUND, task unchanged" time="0.006514031">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; transitionTask SUBMIT_FOR_REVIEW on another tenant&apos;s task by its admin -&gt; NOT_FOUND, task unchanged" time="0.008571053">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; transitionTask COMPLETE on another tenant&apos;s task by its admin -&gt; NOT_FOUND, task unchanged" time="0.0084654">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; transitionTask CANCEL on another tenant&apos;s task by its admin -&gt; NOT_FOUND, task unchanged" time="0.005324524">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; transitionTask on tenant B&apos;s seed task-07 by tenant A admin -&gt; NOT_FOUND" time="0.002177902">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; transitionTask: another tenant&apos;s task is indistinguishable from a missing one" time="0.006437096">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; createTask always places the task in the caller tenant" time="0.002310983">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; createTask: tenant A pool naming the tenant B admin -&gt; BAD_REQUEST" time="0.004196497">
+        </testcase>
+        <testcase classname="tests/tenant-isolation.test.ts" name="writes &gt; createTask: tenant B pool naming a tenant A user -&gt; BAD_REQUEST" time="0.030437582">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/transport.test.ts" timestamp="2026-12-01T23:21:44.949Z" hostname="vm" tests="22" failures="0" errors="0" skipped="0" time="0.079026152">
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; no Authorization header -&gt; 401" time="0.001384001">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; unknown token -&gt; 401" time="0.001335088">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; empty bearer token -&gt; 401" time="0.001288697">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; token without the Bearer scheme -&gt; 401" time="0.001289384">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; wrong scheme -&gt; 401" time="0.001264224">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; token of a known user with different ca… -&gt; 401" time="0.001362054">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 401: missing or unknown token &gt; [assumption] 401 wins over a malformed body: auth is checked before parsing" time="0.001186666">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 400: malformed JSON body &gt; truncated object -&gt; 400" time="0.001247803">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 400: malformed JSON body &gt; not JSON at all -&gt; 400" time="0.001091206">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 400: malformed JSON body &gt; empty body -&gt; 400" time="0.001383762">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 400: malformed JSON body &gt; trailing comma -&gt; 400" time="0.001266359">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; every listed token is accepted: a-admin" time="0.034290958">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; every listed token is accepted: a-user1" time="0.002487993">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; every listed token is accepted: a-user2" time="0.003704517">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; every listed token is accepted: a-user3" time="0.002743941">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; every listed token is accepted: b-admin" time="0.001978083">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; invalid GraphQL document (GraphQL syntax error) -&gt; 200 with BAD_REQUEST" time="0.002139679">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; invalid GraphQL document (unknown field) -&gt; 200 with BAD_REQUEST" time="0.003373112">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; invalid GraphQL document (unknown operation) -&gt; 200 with BAD_REQUEST" time="0.002132707">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; invalid GraphQL document (missing required argument) -&gt; 200 with BAD_REQUEST" time="0.003096699">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; wrong variable type -&gt; 200 with BAD_REQUEST" time="0.003159236">
+        </testcase>
+        <testcase classname="tests/transport.test.ts" name="HTTP 200 for everything else &gt; [assumption] valid JSON that is not a GraphQL request -&gt; 200 with BAD_REQUEST" time="0.003637555">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/workflow.test.ts" timestamp="2026-12-01T23:21:44.957Z" hostname="vm" tests="30" failures="0" errors="0" skipped="0" time="0.2588069">
+        <testcase classname="tests/workflow.test.ts" name="full lifecycle Open -&gt; InProgress -&gt; InReview -&gt; Done &gt; moves through every state, setting assignee, updatedAt and closedAt as the contract says" time="0.011193904">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="CANCEL from each allowed state &gt; from Open by the creator (not an admin) -&gt; Canceled with closedAt" time="0.004329885">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="CANCEL from each allowed state &gt; from Open by an admin (not the creator) -&gt; Canceled with closedAt" time="0.003185476">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="CANCEL from each allowed state &gt; from InProgress by the creator (not an admin) -&gt; Canceled with closedAt" time="0.005892482">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="CANCEL from each allowed state &gt; from InProgress by an admin (not the creator) -&gt; Canceled with closedAt" time="0.005106198">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="CANCEL from each allowed state &gt; from InReview by the creator (not an admin) -&gt; Canceled with closedAt" time="0.007196671">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="CANCEL from each allowed state &gt; from InReview by an admin (not the creator) -&gt; Canceled with closedAt" time="0.006520111">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Done task-04: CLAIM -&gt; CONFLICT" time="0.008926697">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Done task-04: SUBMIT_FOR_REVIEW -&gt; CONFLICT" time="0.009488789">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Done task-04: COMPLETE -&gt; CONFLICT" time="0.009039833">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Done task-04: CANCEL -&gt; CONFLICT" time="0.010979701">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Canceled task-05: CLAIM -&gt; CONFLICT" time="0.001907372">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Canceled task-05: SUBMIT_FOR_REVIEW -&gt; CONFLICT" time="0.001753265">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Canceled task-05: COMPLETE -&gt; CONFLICT" time="0.002023577">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; seed Canceled task-05: CANCEL -&gt; CONFLICT" time="0.001766229">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Done task: CLAIM -&gt; CONFLICT and the task is unchanged" time="0.00996282">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Done task: SUBMIT_FOR_REVIEW -&gt; CONFLICT and the task is unchanged" time="0.011409463">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Done task: COMPLETE -&gt; CONFLICT and the task is unchanged" time="0.009569156">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Done task: CANCEL -&gt; CONFLICT and the task is unchanged" time="0.061767474">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Canceled task: CLAIM -&gt; CONFLICT and the task is unchanged" time="0.007088924">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Canceled task: SUBMIT_FOR_REVIEW -&gt; CONFLICT and the task is unchanged" time="0.006177971">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Canceled task: COMPLETE -&gt; CONFLICT and the task is unchanged" time="0.006787083">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="final states: no further events &gt; fresh Canceled task: CANCEL -&gt; CONFLICT and the task is unchanged" time="0.006338447">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; SUBMIT_FOR_REVIEW from Open -&gt; CONFLICT, task unchanged" time="0.004406113">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; COMPLETE from Open -&gt; CONFLICT, task unchanged" time="0.005399958">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; CLAIM from InProgress -&gt; CONFLICT, task unchanged" time="0.006529711">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; COMPLETE from InProgress -&gt; CONFLICT, task unchanged" time="0.006511363">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; CLAIM from InReview -&gt; CONFLICT, task unchanged" time="0.008080445">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; SUBMIT_FOR_REVIEW from InReview -&gt; CONFLICT, task unchanged" time="0.008833104">
+        </testcase>
+        <testcase classname="tests/workflow.test.ts" name="events not allowed from the current (non-final) state -&gt; CONFLICT &gt; claiming twice: the second CLAIM -&gt; CONFLICT and the first assignee stays" time="0.007379002">
+        </testcase>
+    </testsuite>
+</testsuites>

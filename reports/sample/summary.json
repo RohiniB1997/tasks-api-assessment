@@ -1,0 +1,88 @@
+{
+  "target": "http://127.0.0.1:33687",
+  "generatedAt": "2026-12-01T23:21:47.830Z",
+  "runs": [
+    {
+      "run": 1,
+      "shuffleSeed": 371261125,
+      "exitCode": 0,
+      "wallClockSeconds": 2.868,
+      "total": 187,
+      "passed": 187,
+      "failed": 0,
+      "skipped": 0,
+      "junitReport": "reports/latest/run-1/junit.xml",
+      "jsonReport": "reports/latest/run-1/results.json"
+    },
+    {
+      "run": 2,
+      "shuffleSeed": 872469365,
+      "exitCode": 0,
+      "wallClockSeconds": 3.207,
+      "total": 187,
+      "passed": 187,
+      "failed": 0,
+      "skipped": 0,
+      "junitReport": "reports/latest/run-2/junit.xml",
+      "jsonReport": "reports/latest/run-2/results.json"
+    },
+    {
+      "run": 3,
+      "shuffleSeed": 33644978,
+      "exitCode": 0,
+      "wallClockSeconds": 2.847,
+      "total": 187,
+      "passed": 187,
+      "failed": 0,
+      "skipped": 0,
+      "junitReport": "reports/latest/run-3/junit.xml",
+      "jsonReport": "reports/latest/run-3/results.json"
+    }
+  ],
+  "totalWallClockSeconds": 8.926,
+  "allRunsPassed": true,
+  "flakyTests": [],
+  "flakinessVerdict": "No flaky tests: all 187 tests had the same outcome in 3 runs, each in a different random order.",
+  "slowestTests": [
+    {
+      "test": "tests/pagination.test.ts > walking every page first=1: each task exactly once, count equals totalCount, createdAt ascending",
+      "meanMs": 169.459
+    },
+    {
+      "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open', category: 'BUG' }: every node matches, and walking the pages gives totalCount tasks",
+      "meanMs": 69.781
+    },
+    {
+      "test": "tests/pagination.test.ts > walking every page first=3: each task exactly once, count equals totalCount, createdAt ascending",
+      "meanMs": 68.526
+    },
+    {
+      "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open' }: every node matches, and walking the pages gives totalCount tasks",
+      "meanMs": 58.127
+    },
+    {
+      "test": "tests/pagination.test.ts > walking every page first=7: each task exactly once, count equals totalCount, createdAt ascending",
+      "meanMs": 53.187
+    },
+    {
+      "test": "tests/authorization.test.ts > COMPLETE: the assignee only a user outside the pool -> allowed=false",
+      "meanMs": 31.14
+    },
+    {
+      "test": "tests/workflow.test.ts > final states: no further events fresh Done task: CANCEL -> CONFLICT and the task is unchanged",
+      "meanMs": 30.627
+    },
+    {
+      "test": "tests/check-order.test.ts > state is checked before permission CANCEL on a Canceled task by a user who is neither creator nor admin -> CONFLICT",
+      "meanMs": 26.558
+    },
+    {
+      "test": "tests/check-order.test.ts > state is checked before permission CLAIM on an InProgress task by a user outside the pool -> CONFLICT",
+      "meanMs": 23.225
+    },
+    {
+      "test": "tests/create-task.test.ts > createTask: invalid input -> BAD_REQUEST pool mixes own and tenant B users",
+      "meanMs": 22.394
+    }
+  ]
+}

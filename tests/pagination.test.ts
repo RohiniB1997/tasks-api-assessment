@@ -57,7 +57,7 @@ describe('walking every page', () => {
     pages.forEach((p) => expect(p.totalCount, 'totalCount must not depend on the page').toBe(pages[0]!.totalCount));
     expect(ids.length).toBe(pages[0]!.totalCount);
     pages.slice(0, -1).forEach((p) => expect(p.edges).toHaveLength(first));
-    expect(pages.at(-1)!.edges.length).toBeGreaterThanOrEqual(1);
+    expect(pages.at(-1)!.edges.length, 'last page is empty: the page before it claimed hasNextPage=true').toBeGreaterThanOrEqual(1);
     expect(pages.at(-1)!.edges.length).toBeLessThanOrEqual(first);
 
     expect(ids).toEqual(expect.arrayContaining([...seedIdsOf('A'), ...created.map((t) => t.id)]));
@@ -162,8 +162,8 @@ describe('exact seed data (needs the seed reset hook)', () => {
   it('first=2 as token-a-admin -> task-01, task-02; totalCount 7; hasNextPage true (contract example)', async () => {
     const connection = await page(A_ADMIN, { first: 2 });
     expect(connection.edges.map((edge) => edge.node.id)).toEqual(['task-01', 'task-02']);
-    expect(connection.totalCount).toBe(7);
-    expect(connection.pageInfo.hasNextPage).toBe(true);
+    expect(connection.totalCount, 'tenant A seed has 7 tasks').toBe(7);
+    expect(connection.pageInfo.hasNextPage, '5 more tasks follow the first 2').toBe(true);
   });
 
   it('walking tenant A two at a time gives the seed order, task-07 skipped', async () => {
@@ -206,7 +206,7 @@ describe('exact seed data (needs the seed reset hook)', () => {
 
   it('the last page has hasNextPage false and its endCursor leads to an empty page', async () => {
     const last = await page(A_ADMIN, { first: 7 });
-    expect(last.pageInfo.hasNextPage).toBe(false);
+    expect(last.pageInfo.hasNextPage, 'tenant A has exactly 7 tasks, so first=7 is the last page').toBe(false);
     const beyond = await page(A_ADMIN, { first: 7, after: last.pageInfo.endCursor! });
     expect(beyond.edges).toEqual([]);
     expect(beyond.totalCount).toBe(7);
