@@ -10,9 +10,8 @@ tenant with its own users and tokens for each test run.
 **Why:** today the only fixed data is the shared seed. Any test that changes
 it (claims `task-01`, cancels `task-06`) breaks every other test and the next
 run. So this suite never touches seed tasks and checks seed numbers only behind
-a reset it may not have. Per-run tenants would let tests run in parallel against
-a shared staging environment, assert exact counts, and clean up by dropping the
-tenant.
+a reset it may not have. Per-run tenants would let even the exact-count tests run in parallel
+against a shared staging environment, and clean up by dropping the tenant.
 
 ## 2. Publish the schema and an error catalogue, and close the gaps in the contract
 
@@ -24,7 +23,7 @@ with:
 - a unique tie-break for pagination order and cursors (F2)
 - clamp or reject `first` out of range; invalid-cursor behaviour
 
-**Why:** around 16 of the suite's 187 tests pin down behaviour the contract does
+**Why:** 14 of the suite's 186 tests pin down behaviour the contract does
 not define. Each is a place where the service and its clients can disagree
 without anyone noticing. A published SDL also lets clients and this suite
 validate queries statically and run schema-diff checks in CI, so a breaking

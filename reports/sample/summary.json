@@ -1,14 +1,15 @@
 {
-  "target": "http://127.0.0.1:34985",
-  "generatedAt": "2026-12-01T23:24:31.386Z",
+  "target": "http://127.0.0.1:33857",
+  "generatedAt": "2026-12-01T23:45:34.633Z",
+  "workers": 4,
+  "playwrightArgs": [],
   "runs": [
     {
       "run": 1,
-      "shuffleSeed": 38041516,
       "exitCode": 0,
-      "wallClockSeconds": 2.713,
-      "total": 187,
-      "passed": 187,
+      "wallClockSeconds": 3.912,
+      "total": 186,
+      "passed": 186,
       "failed": 0,
       "skipped": 0,
       "junitReport": "reports/latest/run-1/junit.xml",
@@ -16,11 +17,10 @@
     },
     {
       "run": 2,
-      "shuffleSeed": 575592181,
       "exitCode": 0,
-      "wallClockSeconds": 2.598,
-      "total": 187,
-      "passed": 187,
+      "wallClockSeconds": 3.904,
+      "total": 186,
+      "passed": 186,
       "failed": 0,
       "skipped": 0,
       "junitReport": "reports/latest/run-2/junit.xml",
@@ -28,61 +28,60 @@
     },
     {
       "run": 3,
-      "shuffleSeed": 668096446,
       "exitCode": 0,
-      "wallClockSeconds": 2.725,
-      "total": 187,
-      "passed": 187,
+      "wallClockSeconds": 3.831,
+      "total": 186,
+      "passed": 186,
       "failed": 0,
       "skipped": 0,
       "junitReport": "reports/latest/run-3/junit.xml",
       "jsonReport": "reports/latest/run-3/results.json"
     }
   ],
-  "totalWallClockSeconds": 8.041,
+  "totalWallClockSeconds": 11.652,
   "allRunsPassed": true,
   "flakyTests": [],
-  "flakinessVerdict": "No flaky tests: all 187 tests had the same outcome in 3 runs, each in a different random order.",
+  "flakinessVerdict": "No flaky tests: all 186 tests had the same outcome every time (3 executions each, 4 parallel workers, one long-running service).",
   "slowestTests": [
     {
-      "test": "tests/pagination.test.ts > walking every page first=1: each task exactly once, count equals totalCount, createdAt ascending",
-      "meanMs": 78.232
+      "test": "pagination.spec.ts > walking every page > first=3: each task exactly once, count equals totalCount, createdAt ascending [contract]",
+      "meanMs": 726
     },
     {
-      "test": "tests/pagination.test.ts > cursor semantics a task created after the walk started appears on a later page, not twice",
-      "meanMs": 47.68
+      "test": "pagination.spec.ts > walking every page > first=7: each task exactly once, count equals totalCount, createdAt ascending [contract]",
+      "meanMs": 659
     },
     {
-      "test": "tests/authorization.test.ts > SUBMIT_FOR_REVIEW: the assignee only the other pool member -> allowed=false",
-      "meanMs": 41.007
+      "test": "pagination.spec.ts > walking every page > first=50: each task exactly once, count equals totalCount, createdAt ascending [contract]",
+      "meanMs": 607.667
     },
     {
-      "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open' }: every node matches, and walking the pages gives totalCount tasks",
-      "meanMs": 40.11
+      "test": "pagination.spec.ts > cursor semantics > a task created after the walk started appears on a later page, exactly once [contract]",
+      "meanMs": 433.667
     },
     {
-      "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open', category: 'BUG' }: every node matches, and walking the pages gives totalCount tasks",
-      "meanMs": 38.032
+      "test": "pagination.spec.ts > first: default 10, allowed 1-50 > first=50 is accepted and caps the page size [contract]",
+      "meanMs": 278.333
     },
     {
-      "test": "tests/pagination.test.ts > walking every page first=3: each task exactly once, count equals totalCount, createdAt ascending",
-      "meanMs": 33.256
+      "test": "pagination.spec.ts > cursor semantics > pages joined together equal one bigger page [contract]",
+      "meanMs": 100.333
     },
     {
-      "test": "tests/pagination.test.ts > cursor semantics pages joined together equal one bigger page",
-      "meanMs": 31.805
+      "test": "pagination.spec.ts > cursor semantics > after=<cursor> starts with the task right after that cursor [contract]",
+      "meanMs": 82.667
     },
     {
-      "test": "tests/tenant-isolation.test.ts > writes transitionTask CANCEL on another tenant's task by its admin -> NOT_FOUND, task unchanged",
-      "meanMs": 28.761
+      "test": "authorization.spec.ts > CLAIM: a user in assigneePool, or any tenant user when the pool is empty > pool [a-user1, a-user2]: user outside the pool -> FORBIDDEN [contract]",
+      "meanMs": 80.667
     },
     {
-      "test": "tests/workflow.test.ts > CANCEL from each allowed state from InProgress by the creator (not an admin) -> Canceled with closedAt",
-      "meanMs": 27.75
+      "test": "seed-data.spec.ts > walking tenant A two at a time gives the seed order, task-07 skipped [seed]",
+      "meanMs": 77.667
     },
     {
-      "test": "tests/task-query.test.ts > task(id) null id -> BAD_REQUEST",
-      "meanMs": 25.601
+      "test": "pagination.spec.ts > walking every page > first=1 over a short run: one task per page, in seed order [contract]",
+      "meanMs": 77.333
     }
   ]
 }
