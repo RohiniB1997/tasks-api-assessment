@@ -1,11 +1,14 @@
 /**
- * Where the suite points. Change BASE_URL to run it against another service;
- * nothing else in the suite knows about the stub.
+ * Where the suite points. Change API_BASE_URL to run it against another
+ * service; nothing else in the suite knows about the stub.
+ *
+ * (Not named BASE_URL: Vite, which Vitest runs on, sets process.env.BASE_URL
+ * to "/" inside test workers.)
  */
 
 const env = process.env;
 
-export const BASE_URL = (env.BASE_URL ?? 'http://127.0.0.1:4000').replace(/\/+$/, '');
+export const BASE_URL = (env.API_BASE_URL ?? 'http://127.0.0.1:4000').replace(/\/+$/, '');
 export const GRAPHQL_URL = BASE_URL + (env.GRAPHQL_PATH ?? '/graphql');
 
 /**
