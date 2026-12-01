@@ -1,0 +1,5 @@
+# Dependencies of the test suite only. It talks to the API over HTTP and
+# does not import anything from stub/.
+pytest==9.2.0
+requests==2.34.2
+pytest-randomly==5.1.0

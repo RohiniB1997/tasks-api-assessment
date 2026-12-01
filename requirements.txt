@@ -1,0 +1,3 @@
+# Everything needed to run the stub and the suite locally.
+-r stub/requirements.txt
+-r requirements-test.txt
