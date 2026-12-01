@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-const reportDir = process.env.REPORT_DIR ?? 'reports';
+const reportDir = process.env.REPORT_DIR ?? 'reports/latest';
 
 export default defineConfig({
   test: {

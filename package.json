@@ -12,7 +12,8 @@
     "test": "tsx scripts/run-suite.ts",
     "test:repeat": "tsx scripts/run-suite.ts --runs 3",
     "test:only": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:mutation": "tsx scripts/mutation-check.ts"
   },
   "dependencies": {
     "graphql": "^17.1.0"
