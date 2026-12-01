@@ -1,6 +1,7 @@
 /**
  * Fails the run early, with a clear message, when nothing answers at
- * API_BASE_URL. Without this, every test would fail with the same network error.
+ * API_BASE_URL. Without this, every test would fail with the same network
+ * error.
  */
 
 import { GRAPHQL_URL } from './config';

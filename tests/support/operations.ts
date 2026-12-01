@@ -1,10 +1,7 @@
 /**
- * The four API operations as GraphQL documents plus small call helpers.
- * Arguments always travel as variables, the way a real client sends them.
+ * The four API operations as GraphQL documents. Arguments always travel as
+ * variables, the way a real client sends them (see Api in api.ts).
  */
-
-import type { ApiResponse, GraphQLClient } from './client';
-import type { Event } from './contract';
 
 export const TASK_FIELDS = `
   id
@@ -74,15 +71,3 @@ export interface ListArgs {
   after?: unknown;
   filter?: Record<string, unknown>;
 }
-
-export const getTask = (client: GraphQLClient, id: string): Promise<ApiResponse> =>
-  client.execute(TASK_QUERY, { id });
-
-export const listTasks = (client: GraphQLClient, args: ListArgs = {}): Promise<ApiResponse> =>
-  client.execute(TASKS_QUERY, { ...args });
-
-export const createTask = (client: GraphQLClient, input: TaskInput): Promise<ApiResponse> =>
-  client.execute(CREATE_TASK_MUTATION, { input });
-
-export const transitionTask = (client: GraphQLClient, taskId: string, event: Event | string): Promise<ApiResponse> =>
-  client.execute(TRANSITION_TASK_MUTATION, { input: { taskId, event } });

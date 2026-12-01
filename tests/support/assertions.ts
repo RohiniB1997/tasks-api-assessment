@@ -4,8 +4,8 @@
  * extensions.code only, never on message text.
  */
 
-import { expect } from 'vitest';
-import { describe, type ApiResponse, type ErrorEntry } from './client';
+import { expect } from '@playwright/test';
+import { describeResponse as describe, type ApiResponse, type ErrorEntry } from './api';
 import { CATEGORIES, FINAL_STATES, PRIORITIES, STATES, type ErrorCode, type State } from './contract';
 import { TASK_FIELD_NAMES } from './operations';
 
@@ -40,9 +40,9 @@ export function expectData<T>(response: ApiResponse, operation: string): T {
   const context = describe(response);
   expect(response.status, context).toBe(200);
   const body = response.body as Body;
-  expect(body, context).toBeTypeOf('object');
+  expect(typeof body, context).toBe('object');
   expect(body.errors ?? [], context).toEqual([]);
-  expect(body.data, context).toBeTypeOf('object');
+  expect(typeof body.data, context).toBe('object');
   expect(body.data, context).toHaveProperty(operation);
   return body.data![operation] as T;
 }
@@ -55,12 +55,12 @@ export function expectError(response: ApiResponse, code: ErrorCode): void {
   const context = describe(response);
   expect(response.status, `expected HTTP 200 with ${code} in errors. ${context}`).toBe(200);
   const body = response.body as Body;
-  expect(body, context).toBeTypeOf('object');
+  expect(typeof body, context).toBe('object');
   expect(body.data, `data must be null on failure. ${context}`).toBeNull();
   expect(Array.isArray(body.errors) && body.errors.length > 0, `errors must be a non-empty array. ${context}`).toBe(true);
   for (const error of body.errors!) {
-    expect(error.message, `every error needs a message. ${context}`).toBeTypeOf('string');
-    expect(error.extensions?.code, `every error needs extensions.code. ${context}`).toBeTypeOf('string');
+    expect(typeof error.message, `every error needs a message. ${context}`).toBe('string');
+    expect(typeof error.extensions?.code, `every error needs extensions.code. ${context}`).toBe('string');
   }
   expect(body.errors![0]!.extensions!.code, context).toBe(code);
 }
@@ -76,7 +76,7 @@ export function expectTaskShape(task: TaskDto): void {
   expect(Object.keys(task).sort(), context).toEqual([...TASK_FIELD_NAMES].sort());
 
   for (const field of ['id', 'tenantId', 'name', 'createdBy'] as const) {
-    expect(task[field], `${field} in ${context}`).toBeTypeOf('string');
+    expect(typeof task[field], `${field} in ${context}`).toBe('string');
   }
   expect(CATEGORIES, context).toContain(task.category);
   expect(PRIORITIES, context).toContain(task.priority);
@@ -84,12 +84,12 @@ export function expectTaskShape(task: TaskDto): void {
 
   expect(task.assignee === null || typeof task.assignee === 'string', `assignee in ${context}`).toBe(true);
   expect(Array.isArray(task.assigneePool), context).toBe(true);
-  task.assigneePool.forEach((userId) => expect(userId, context).toBeTypeOf('string'));
+  task.assigneePool.forEach((userId) => expect(typeof userId, context).toBe('string'));
   expect(Array.isArray(task.externalRefs), context).toBe(true);
   task.externalRefs.forEach((ref) => {
     expect(Object.keys(ref).sort(), context).toEqual(['reference', 'system']);
-    expect(ref.system, context).toBeTypeOf('string');
-    expect(ref.reference, context).toBeTypeOf('string');
+    expect(typeof ref.system, context).toBe('string');
+    expect(typeof ref.reference, context).toBe('string');
   });
 
   expectTimestamp(task.createdAt, `createdAt in ${context}`);
@@ -111,7 +111,7 @@ export function expectConnectionShape(connection: Connection): void {
   expect(Number.isInteger(connection.totalCount) && connection.totalCount >= 0, context).toBe(true);
   expect(typeof connection.pageInfo.hasNextPage, context).toBe('boolean');
   for (const edge of connection.edges) {
-    expect(edge.cursor, context).toBeTypeOf('string');
+    expect(typeof edge.cursor, context).toBe('string');
     expect(edge.cursor.length, context).toBeGreaterThan(0);
     expectTaskShape(edge.node);
   }
@@ -127,7 +127,7 @@ export function ms(timestamp: string): number {
 }
 
 function expectTimestamp(value: unknown, context: string): void {
-  expect(value, context).toBeTypeOf('string');
+  expect(typeof value, context).toBe('string');
   expect(value as string, context).toMatch(ISO_8601_UTC);
   expect(Number.isNaN(Date.parse(value as string)), context).toBe(false);
 }

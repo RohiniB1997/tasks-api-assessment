@@ -11,17 +11,19 @@
     "stub": "tsx stub/src/server.ts",
     "test": "tsx scripts/run-suite.ts",
     "test:repeat": "tsx scripts/run-suite.ts --runs 3",
-    "test:only": "vitest run",
+    "test:only": "playwright test",
     "typecheck": "tsc --noEmit",
-    "test:mutation": "tsx scripts/mutation-check.ts"
+    "test:mutation": "tsx scripts/mutation-check.ts",
+    "report": "playwright show-report reports/latest/html",
+    "test:stress": "WORKERS=8 tsx scripts/run-suite.ts -- --project=contract --repeat-each=5"
   },
   "dependencies": {
     "graphql": "^17.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "typescript": "^7.0.2"
   }
 }

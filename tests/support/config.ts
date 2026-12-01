@@ -2,8 +2,8 @@
  * Where the suite points. Change API_BASE_URL to run it against another
  * service; nothing else in the suite knows about the stub.
  *
- * (Not named BASE_URL: Vite, which Vitest runs on, sets process.env.BASE_URL
- * to "/" inside test workers.)
+ * Named API_BASE_URL rather than BASE_URL so it cannot clash with the
+ * BASE_URL that many build tools set for themselves.
  */
 
 const env = process.env;
