@@ -12,3 +12,6 @@ dist/
 reports/*
 !reports/sample/
 !reports/sample/**
+
+# Scratch copies made by the mutation check
+.mutants/
