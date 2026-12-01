@@ -1,12 +1,12 @@
 {
-  "target": "http://127.0.0.1:33687",
-  "generatedAt": "2026-12-01T23:21:47.830Z",
+  "target": "http://127.0.0.1:34985",
+  "generatedAt": "2026-12-01T23:24:31.386Z",
   "runs": [
     {
       "run": 1,
-      "shuffleSeed": 371261125,
+      "shuffleSeed": 38041516,
       "exitCode": 0,
-      "wallClockSeconds": 2.868,
+      "wallClockSeconds": 2.713,
       "total": 187,
       "passed": 187,
       "failed": 0,
@@ -16,9 +16,9 @@
     },
     {
       "run": 2,
-      "shuffleSeed": 872469365,
+      "shuffleSeed": 575592181,
       "exitCode": 0,
-      "wallClockSeconds": 3.207,
+      "wallClockSeconds": 2.598,
       "total": 187,
       "passed": 187,
       "failed": 0,
@@ -28,9 +28,9 @@
     },
     {
       "run": 3,
-      "shuffleSeed": 33644978,
+      "shuffleSeed": 668096446,
       "exitCode": 0,
-      "wallClockSeconds": 2.847,
+      "wallClockSeconds": 2.725,
       "total": 187,
       "passed": 187,
       "failed": 0,
@@ -39,50 +39,50 @@
       "jsonReport": "reports/latest/run-3/results.json"
     }
   ],
-  "totalWallClockSeconds": 8.926,
+  "totalWallClockSeconds": 8.041,
   "allRunsPassed": true,
   "flakyTests": [],
   "flakinessVerdict": "No flaky tests: all 187 tests had the same outcome in 3 runs, each in a different random order.",
   "slowestTests": [
     {
       "test": "tests/pagination.test.ts > walking every page first=1: each task exactly once, count equals totalCount, createdAt ascending",
-      "meanMs": 169.459
+      "meanMs": 78.232
     },
     {
-      "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open', category: 'BUG' }: every node matches, and walking the pages gives totalCount tasks",
-      "meanMs": 69.781
+      "test": "tests/pagination.test.ts > cursor semantics a task created after the walk started appears on a later page, not twice",
+      "meanMs": 47.68
     },
     {
-      "test": "tests/pagination.test.ts > walking every page first=3: each task exactly once, count equals totalCount, createdAt ascending",
-      "meanMs": 68.526
+      "test": "tests/authorization.test.ts > SUBMIT_FOR_REVIEW: the assignee only the other pool member -> allowed=false",
+      "meanMs": 41.007
     },
     {
       "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open' }: every node matches, and walking the pages gives totalCount tasks",
-      "meanMs": 58.127
+      "meanMs": 40.11
     },
     {
-      "test": "tests/pagination.test.ts > walking every page first=7: each task exactly once, count equals totalCount, createdAt ascending",
-      "meanMs": 53.187
+      "test": "tests/pagination.test.ts > [assumption] filter by state, category, priority filter { state: 'Open', category: 'BUG' }: every node matches, and walking the pages gives totalCount tasks",
+      "meanMs": 38.032
     },
     {
-      "test": "tests/authorization.test.ts > COMPLETE: the assignee only a user outside the pool -> allowed=false",
-      "meanMs": 31.14
+      "test": "tests/pagination.test.ts > walking every page first=3: each task exactly once, count equals totalCount, createdAt ascending",
+      "meanMs": 33.256
     },
     {
-      "test": "tests/workflow.test.ts > final states: no further events fresh Done task: CANCEL -> CONFLICT and the task is unchanged",
-      "meanMs": 30.627
+      "test": "tests/pagination.test.ts > cursor semantics pages joined together equal one bigger page",
+      "meanMs": 31.805
     },
     {
-      "test": "tests/check-order.test.ts > state is checked before permission CANCEL on a Canceled task by a user who is neither creator nor admin -> CONFLICT",
-      "meanMs": 26.558
+      "test": "tests/tenant-isolation.test.ts > writes transitionTask CANCEL on another tenant's task by its admin -> NOT_FOUND, task unchanged",
+      "meanMs": 28.761
     },
     {
-      "test": "tests/check-order.test.ts > state is checked before permission CLAIM on an InProgress task by a user outside the pool -> CONFLICT",
-      "meanMs": 23.225
+      "test": "tests/workflow.test.ts > CANCEL from each allowed state from InProgress by the creator (not an admin) -> Canceled with closedAt",
+      "meanMs": 27.75
     },
     {
-      "test": "tests/create-task.test.ts > createTask: invalid input -> BAD_REQUEST pool mixes own and tenant B users",
-      "meanMs": 22.394
+      "test": "tests/task-query.test.ts > task(id) null id -> BAD_REQUEST",
+      "meanMs": 25.601
     }
   ]
 }
