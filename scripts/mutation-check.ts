@@ -15,6 +15,7 @@ import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
+import { readReport } from './playwright-report';
 
 interface Mutant {
   rule: string;
@@ -103,12 +104,10 @@ async function check(mutant: Mutant, index: number) {
     await waitUntilReady(`${baseUrl}/health`);
     const reportDir = join(dir, 'report');
     mkdirSync(reportDir, { recursive: true });
-    await run(['node_modules/vitest/vitest.mjs', 'run'], { ...process.env, API_BASE_URL: baseUrl, REPORT_DIR: reportDir });
-    const results = JSON.parse(readFileSync(join(reportDir, 'results.json'), 'utf8')) as {
-      numFailedTests: number;
-      testResults: { assertionResults: { fullName: string; status: string }[] }[];
-    };
-    const failing = results.testResults.flatMap((file) => file.assertionResults.filter((t) => t.status === 'failed').map((t) => t.fullName));
+    await run(['node_modules/@playwright/test/cli.js', 'test', '--reporter=json'], { ...process.env, API_BASE_URL: baseUrl, REPORT_DIR: reportDir, PLAYWRIGHT_JSON_OUTPUT_NAME: join(reportDir, 'results.json') });
+    const report = readReport(join(reportDir, 'results.json'));
+    if (!report) throw new Error(`No report for mutant "${mutant.rule}"`);
+    const failing = report.tests.filter((t) => t.status === 'failed' || t.status === 'timedOut').map((t) => t.name);
     return { rule: mutant.rule, killed: failing.length > 0, failingTests: failing.length, examples: failing.slice(0, 3) };
   } finally {
     stub.kill('SIGTERM');
