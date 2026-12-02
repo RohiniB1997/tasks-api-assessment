@@ -4,39 +4,33 @@
 **Language and test framework:** TypeScript + Playwright Test (API testing with the `request` fixture, no browser)
 **Stub tool:** a local Node `http` server running graphql-js (`stub/`)
 **Completion Date:** 2026-12-02
-**Total Time Spent:** about 1 h 40 min of wall-clock time, 2026-12-01 23:04 to 2026-12-02 00:45 UTC, working with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
+**Total Time Spent:** 1 h 50 min, working with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
 
 ## Approach
 
-The tests are organised by contract area: one Playwright spec each for
-transport, `task`, `createTask`, the workflow, authorization, order of checks,
-tenant isolation and pagination. Cases that differ only in input are
-table-driven (a loop of `test(...)` over a case table). Tests stay independent
-because each one **creates the tasks it changes** through the public API, with
-unique names and external references. Seed tasks are only read, or used where
-a rejected request cannot change them (for example `Done` task-04). This lets
-Playwright run the whole suite **fully parallel on 4 workers**, in an order
-nobody controls. The 7 tests that need exact seed numbers live in their own
-spec, which restores the seed and runs alone after everything else. Every
-expected value comes from `tests/support/contract.ts`, which copies the rules,
-users and seed data from the assignment. No expected value is copied from a
-response. A mutation check proves the suite catches broken rules.
-
-**Test names.** Every test reads as one rule: `When <situation>, then <result>`,
-grouped under a short heading for the area. For example, under
-`Tenant isolation: changing another tenant's tasks`:
-`When another tenant's admin sends CANCEL, then NOT_FOUND and the task is unchanged`.
-A failing line in the report therefore says which rule broke.
-
-**Test data setup and teardown.** *Setup:* every test builds its own data
-through the API in its own body (the `tasks` fixture creates a task and drives
-it into the state it needs), with unique names and external references.
-*Teardown:* the contract has no delete operation, so tests cannot remove what
-they create. Instead, no test depends on what is left behind: assertions only
-concern the test's own tasks, or properties that hold however many other tasks
-exist. Each `npm test` starts a fresh in-memory stub and throws it away at the
-end, and the seed-data tests restore the seed through the reset hook before
-each test. Playwright disposes each test's HTTP context when the test ends.
+- **One spec per contract area:** transport, `task`, `createTask`, workflow,
+  authorization, order of checks, tenant isolation, pagination.
+- **Readable names:** every test is one rule, `When <situation>, then <result>`,
+  under a short area heading. For example, under
+  `Tenant isolation: changing another tenant's tasks`:
+  `When another tenant's admin sends CANCEL, then NOT_FOUND and the task is unchanged`.
+- **Table-driven:** cases that differ only in input loop over a small case table.
+- **Expected values come from the contract** (`tests/support/contract.ts`),
+  never from a response.
+- **Independent tests, fully parallel on 4 workers:** each test creates the
+  tasks it changes. Seed tasks are only read.
+- **Seed tests run alone, last:** the 7 tests that need exact seed numbers
+  restore the seed first.
+- **Setup:** each test builds its own data through the API (the `tasks` fixture
+  creates a task and moves it into the state it needs), with unique names and refs.
+- **Teardown:** the contract has no delete, so no test relies on a clean
+  database. Each `npm test` starts a fresh in-memory stub and discards it.
+- **Proof the tests catch bugs:** a mutation check plants 25 defects in the stub;
+  the suite catches all of them.
+- **Beyond the assignment:** a check that only the winning error is returned
+  when a request breaks several rules, and a `/write-api-test` skill
+  (`.claude/skills/write-api-test/SKILL.md`) that shows the next person how to
+  add a test.
 
 ## Prerequisites
 
@@ -180,56 +174,63 @@ IMPROVEMENTS.md        suggestions for the service team
 
 ## Time Log
 
-Measured from the commit timestamps of this repository (UTC). The work was
-done with an AI assistant (Claude Code), so these are wall-clock times of
-AI-assisted work, including reviewing and questioning its output, not time
-spent typing everything by hand.
+Total: **1 h 50 min**, working with an AI assistant (Claude Code). This is
+time spent directing, reviewing and correcting AI-assisted work, not typing
+everything by hand.
 
 | Activity | Time |
 |---|---|
-| Reading the contract and planning | 5 min |
+| Reading the contract, choosing language, framework and structure | 10 min |
 | Stub (first draft in Python, rebuilt in TypeScript) | 10 min |
 | Tests (first in Vitest, then moved to Playwright) | 25 min |
 | Runner and report (incl. repeat, stress and mutation runs) | 15 min |
-| Findings and write-up (incl. a final review against the brief) | 45 min |
-| **Total** | **about 1 h 40 min** |
+| Findings, improvements and write-up | 25 min |
+| Final review: test naming, extra check-order test, test-writing skill | 25 min |
+| **Total** | **1 h 50 min** |
 
 ## Use of AI Tools
 
-Claude Code (Anthropic) did most of the work, given the assignment and the
-submission guidelines. It read the contract, designed the layout, wrote the
-stub, the tests, the runner, the mutation check and these documents, ran
-everything, and committed in steps.
+I used Claude Code (Anthropic) as a pair programmer. I set the direction and
+made the decisions; it wrote most of the code and drafts, ran them and
+committed each step.
 
-Things it got wrong and corrected:
-- **Malformed bodies were not malformed.** After the move to Playwright, the
-  four HTTP 400 tests failed with HTTP 200. With a JSON content type,
-  Playwright's `request.post` JSON-encodes a string body, so `{bad` went out as
-  the valid JSON string `"{bad"`. Raw bodies are now sent as a `Buffer`.
-- **`BASE_URL` clash** (Vitest version). The first full run failed 180 of 187
-  tests with `Failed to parse URL from /graphql`, because Vite sets
-  `BASE_URL=/` in test workers. The setting is now `API_BASE_URL`.
-- **Filters pulled every test back in.** The `seed` project first depended
-  on `contract`. Playwright always runs a dependency project in full, so
-  `--grep-invert @assumption` ran 185 tests instead of about 172, and one
-  failing contract test would have skipped the seed tests. `seed` is now the
-  teardown of `contract`. It still runs last, it also runs after failures, and
-  filters work.
-- **Overstated flakiness evidence.** The first Playwright summary said the
-  repeat runs did not reset the data, but the seed tests reset it at the end of
-  each run. The wording was corrected, and `test:stress` was added to give real
-  evidence under piling-up data and parallel load.
-- **GraphQL failure envelope.** graphql-js returns `data: { task: null }` on a
-  field error, not the `data: null` the contract requires. The stub now forces
-  `data: null`, and the mismatch became finding F1.
-- **A gap found in the final review.** Checking the suite against the brief
-  line by line showed that CANCEL had no test for "a user outside the pool"
-  (someone who is neither the creator, nor an admin, nor in the pool). Three
-  tests were added, one per cancelable state. The same review added request
-  bodies to every reproduction step in `FINDINGS.md`.
-- **Language and framework.** The first stub was written in Python, then the
-  project moved to TypeScript + Vitest, then the tests moved to Playwright. All
-  of this was on request, and the history shows each step.
+**What I did**
+- Gave it the assignment and the submission guidelines, and required that it
+  follow them: repo structure, README template, meaningful commits, clean code.
+- Chose the language and framework: **TypeScript**, and moved the tests to
+  **Playwright Test** (from the first Vitest version).
+- Reviewed the output and questioned it until I understood the stub, the
+  contract problems and every finding.
+- Chose the **3 quality improvements**, out of a longer list it proposed.
+- Asked for a full review of the work against the hiring brief, which found and
+  closed gaps (see below).
+- Set the test naming style: every test `When <situation>, then <result>`, and
+  every `describe` a short area heading, so an interviewer can read the report.
+- Asked for a test **beyond the assignment** in `check-order`, which became
+  "only the winning error is returned".
+- Asked for a short **`SKILL.md`** so the next person can add tests the same way.
+- Ran the suite on my own machine (Node 22) and decided what went to `main`.
+
+**What the AI did**
+- Read the contract and proposed the spec layout and helpers.
+- Wrote the stub, the tests, the runner, the mutation check and first drafts of
+  these documents, then edited them to my instructions.
+- Ran every check (typecheck, 3 repeat runs, stress run, mutation check).
+
+**Mistakes the AI made, caught and fixed**
+- **Malformed bodies were not malformed.** Playwright JSON-encoded string
+  bodies, so the HTTP 400 tests got 200. Raw bodies are now sent as a `Buffer`.
+- **`BASE_URL` clash** (Vitest version). Vite sets `BASE_URL=/`, so 180 of 187
+  tests failed. The setting is now `API_BASE_URL`.
+- **Filters pulled every test back in.** With `seed` depending on `contract`,
+  `--grep-invert` ran the full suite. `seed` is now `contract`'s teardown.
+- **Overstated flakiness evidence.** A summary claimed more than the runs
+  showed; it was corrected, and `test:stress` was added as real evidence.
+- **GraphQL failure envelope.** graphql-js returns `data: { task: null }`, not
+  `data: null`. The stub forces `data: null`; the mismatch is finding F1.
+- **Gaps found in my final review:** no CANCEL test for a user with no role on
+  the task (3 tests added), missing request bodies in `FINDINGS.md`, and a wrong
+  `@assumption` count.
 
 ## What I Would Do Next
 
