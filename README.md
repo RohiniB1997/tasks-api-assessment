@@ -1,10 +1,10 @@
 # Tasks GraphQL API - Technical Assessment
 
-**Candidate:** [Your Name]
+**Candidate:** Rohini Balasubramanian
 **Language and test framework:** TypeScript + Playwright Test (API testing with the `request` fixture, no browser)
 **Stub tool:** a local Node `http` server running graphql-js (`stub/`)
-**Completion Date:** 2026-12-01
-**Total Time Spent:** about 50 minutes of wall-clock time in one AI-assisted session, 23:04-23:55 UTC (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools)). Add your own review time before you submit.
+**Completion Date:** 2026-12-02
+**Total Time Spent:** about 1 h 40 min of wall-clock time, 2026-12-01 23:04 to 2026-12-02 00:45 UTC, working with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
 
 ## Approach
 
@@ -21,6 +21,16 @@ spec, which restores the seed and runs alone after everything else. Every
 expected value comes from `tests/support/contract.ts`, which copies the rules,
 users and seed data from the assignment. No expected value is copied from a
 response. A mutation check proves the suite catches broken rules.
+
+**Test data setup and teardown.** *Setup:* every test builds its own data
+through the API in its own body (the `tasks` fixture creates a task and drives
+it into the state it needs), with unique names and external references.
+*Teardown:* the contract has no delete operation, so tests cannot remove what
+they create. Instead, no test depends on what is left behind: assertions only
+concern the test's own tasks, or properties that hold however many other tasks
+exist. Each `npm test` starts a fresh in-memory stub and throws it away at the
+end, and the seed-data tests restore the seed through the reset hook before
+each test. Playwright disposes each test's HTTP context when the test ends.
 
 ## Prerequisites
 
@@ -71,7 +81,7 @@ Other commands:
 | Command | What it does |
 |---|---|
 | `npm run test:repeat` | Runs the suite 3 times back to back against one stub and lists any test whose outcome changed |
-| `npm run test:stress` | Runs every contract test 5 times at once on 8 workers (895 executions), while data piles up, and lists any test whose outcome changed |
+| `npm run test:stress` | Runs every contract test 5 times at once on 8 workers (910 executions), while data piles up, and lists any test whose outcome changed |
 | `npm run test:mutation` | Plants 24 defects in copies of the stub, one at a time, and checks the suite fails for each (about 2 min) |
 | `npm run test:only` | `playwright test` on its own (starts or reuses the stub on port 4000) |
 | `npm run report` | Opens the HTML report of the last run |
@@ -113,10 +123,10 @@ Nothing under `tests/` imports from `stub/`.
 
 ## Results
 
-- **Tests:** 186 passed, 0 failed, 0 skipped (each run of the committed sample report)
-- **Execution time:** about 4 s per run (3.4 s of Playwright time; 4.0 to 4.6 s wall clock including the stub's start-up)
+- **Tests:** 189 passed, 0 failed, 0 skipped (each of the 3 runs in the committed sample report)
+- **Execution time:** about 4.4 s per run (4.39 to 4.56 s wall clock in the sample, including the stub's start-up; about 3.6 s of Playwright time). Per-test times are in `junit.xml`, and the 10 slowest are in `summary.json`.
 - **Report:** `reports/sample/` holds a 3-run sample: `summary.json` plus `run-1/`, `run-2/`, `run-3/` with `junit.xml` and `results.json` each
-- **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 186/186 passed every time. Also `npm run test:stress`: 895 executions (179 contract tests × 5) on 8 workers, all passed.
+- **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 189/189 passed every time. Also `npm run test:stress`: 910 executions (182 contract tests × 5) on 8 workers, all passed.
 - **Flaky tests:** none. How I know:
   1. Same outcome for every test in 3 full runs (`summary.json` → `flakyTests: []`).
   2. Same outcome in all 5 copies of every contract test under `test:stress`. Here 8 workers run the copies at the same time and keep adding tasks, so a test that relied on order, timing or a clean database would fail at least once.
@@ -129,7 +139,7 @@ Nothing under `tests/` imports from `stub/`.
 |---|---|---|
 | task / tasks / createTask / transitionTask | Yes | All four, with full Task shape checks on every returned task (exact keys, types, enums, ISO timestamps, `closedAt` null unless final). Connection shape: `totalCount`, `edges.cursor`, `pageInfo`, and `endCursor` equal to the last edge's cursor. |
 | Error codes (BAD_REQUEST, NOT_FOUND, FORBIDDEN, CONFLICT) + HTTP 400 / 401 | Yes | Every error asserts HTTP 200, `data: null`, a non-empty `errors` array and `extensions.code`, never the message text. 401: missing, unknown, empty, scheme-less and wrong-scheme tokens. 400: four malformed bodies, sent byte for byte. |
-| Workflow and authorization | Yes | Full lifecycle with `assignee`, `updatedAt` and `closedAt` at each step. CANCEL from Open, InProgress and InReview, by the creator and by an admin. All 4 events on Done and Canceled. Every wrong-state event. Per event: the right user, the second pool member, a user outside the pool, and an admin. Empty-pool CLAIM. The order of checks, with two rules broken at once. A refused event leaves the task unchanged. |
+| Workflow and authorization | Yes | Full lifecycle with `assignee`, `updatedAt` and `closedAt` at each step. CANCEL from Open, InProgress and InReview, by the creator and by an admin. All 4 events on Done and Canceled. Every wrong-state event. Per event: the right user, the second pool member, a user outside the pool, and an admin (for CANCEL, in each of its three states). The assignee who is not the creator may not CANCEL. Empty-pool CLAIM. The order of checks, with two rules broken at once. A refused event leaves the task unchanged. |
 | Tenant isolation | Yes | `task(id)` both ways, plus a task tenant B just created. `tasks` never lists another tenant's task. All 4 events on another tenant's task give NOT_FOUND and leave it unchanged. The foreign-task response matches the unknown-task response field for field (except the message). `createTask` with a cross-tenant pool. External refs reusable across tenants. |
 | Pagination | Yes | Walks every page with `first` 3, 7 and 50: each task exactly once, count equals `totalCount`, `createdAt` ascending, full pages except the last. `after` starts right after the cursor. Pages joined equal one bigger page. A task added mid-walk shows up once. Exact seed pages `[01,02] [03,04] [05,06] [08]`. Default page size 10. Filters. |
 | Boundaries | Yes | Name 0, 1, 100 and 101 characters, with and without padding, and whitespace-only. `first` 0, 1, 50, 51, -1, 2.5 and 1,000,000. Final states (every event refused). Last page `hasNextPage=false`, and its `endCursor` leads to an empty page. |
@@ -163,18 +173,19 @@ IMPROVEMENTS.md        suggestions for the service team
 
 ## Time Log
 
-Measured from the commit timestamps of this repository (2026-12-01, UTC). The
-work was done in one Claude Code session, so the times show AI-assisted
-build time, not time spent typing by hand.
+Measured from the commit timestamps of this repository (UTC). The work was
+done with an AI assistant (Claude Code), so these are wall-clock times of
+AI-assisted work, including reviewing and questioning its output, not time
+spent typing everything by hand.
 
 | Activity | Time |
 |---|---|
-| Reading the contract and planning | 3 min |
-| Stub (first draft in Python 23:06-23:11, rebuilt in TypeScript 23:11-23:15) | 9 min |
-| Tests (first in Vitest, then moved to Playwright 23:30-23:40) | 14 min |
-| Runner and report (incl. repeat, stress and mutation runs) | 10 min |
-| Findings and write-up | 14 min |
-| **Total** | **about 50 min** |
+| Reading the contract and planning | 5 min |
+| Stub (first draft in Python, rebuilt in TypeScript) | 10 min |
+| Tests (first in Vitest, then moved to Playwright) | 25 min |
+| Runner and report (incl. repeat, stress and mutation runs) | 15 min |
+| Findings and write-up (incl. a final review against the brief) | 45 min |
+| **Total** | **about 1 h 40 min** |
 
 ## Use of AI Tools
 
@@ -204,6 +215,11 @@ Things it got wrong and corrected:
 - **GraphQL failure envelope.** graphql-js returns `data: { task: null }` on a
   field error, not the `data: null` the contract requires. The stub now forces
   `data: null`, and the mismatch became finding F1.
+- **A gap found in the final review.** Checking the suite against the brief
+  line by line showed that CANCEL had no test for "a user outside the pool"
+  (someone who is neither the creator, nor an admin, nor in the pool). Three
+  tests were added, one per cancelable state. The same review added request
+  bodies to every reproduction step in `FINDINGS.md`.
 - **Language and framework.** The first stub was written in Python, then the
   project moved to TypeScript + Vitest, then the tests moved to Playwright. All
   of this was on request, and the history shows each step.
