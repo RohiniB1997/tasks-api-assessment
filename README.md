@@ -178,7 +178,7 @@ everything by hand.
 | Tests | 25 min |
 | Runner and report (incl. repeat, stress and mutation runs) | 15 min |
 | Findings, improvements and write-up | 25 min |
-| Final review: test naming, extra check-order test, test-writing skill, README | 50 min |
+| Final review: re-reviewing against the requirements and verifying it matches the acceptance criteria; test naming, extra check-order test, test-writing skill, README | 50 min |
 | **Total** | **2 h 15 min** |
 
 ## Use of AI Tools
