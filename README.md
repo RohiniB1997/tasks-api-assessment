@@ -8,29 +8,11 @@
 
 ## Approach
 
-- **One spec per contract area:** transport, `task`, `createTask`, workflow,
-  authorization, order of checks, tenant isolation, pagination.
-- **Readable names:** every test is one rule, `When <situation>, then <result>`,
-  under a short area heading. For example, under
-  `Tenant isolation: changing another tenant's tasks`:
-  `When another tenant's admin sends CANCEL, then NOT_FOUND and the task is unchanged`.
-- **Table-driven:** cases that differ only in input loop over a small case table.
-- **Expected values come from the contract** (`tests/support/contract.ts`),
-  never from a response.
-- **Independent tests, fully parallel on 4 workers:** each test creates the
-  tasks it changes. Seed tasks are only read.
-- **Seed tests run alone, last:** the 7 tests that need exact seed numbers
-  restore the seed first.
-- **Setup:** each test builds its own data through the API (the `tasks` fixture
-  creates a task and moves it into the state it needs), with unique names and refs.
-- **Teardown:** the contract has no delete, so no test relies on a clean
-  database. Each `npm test` starts a fresh in-memory stub and discards it.
-- **Proof the tests catch bugs:** a mutation check plants 25 defects in the stub;
-  the suite catches all of them.
-- **Beyond the assignment:** a check that only the winning error is returned
-  when a request breaks several rules, and a `/write-api-test` skill
-  (`.claude/skills/write-api-test/SKILL.md`) that shows the next person how to
-  add a test.
+The tests are organised as one Playwright spec per contract area (transport, `task`, `createTask`, workflow, authorization, order of checks, tenant isolation, pagination), and every test reads as one rule, `When <situation>, then <result>`, under a short area heading, with table-driven cases where only the input changes.
+Tests stay independent because each one creates the tasks it needs through the API (the `tasks` fixture), with unique names and refs, so the suite runs fully parallel on 4 workers in any order; seed tasks are only read, and the 7 exact-seed tests restore the seed and run alone, last.
+For teardown, the contract has no delete, so no test relies on a clean database, and each `npm test` starts a fresh in-memory stub and discards it at the end.
+Every expected value comes from `tests/support/contract.ts`, which copies the rules, users and seed data from the assignment, never from a response, and behaviour the contract leaves open is tagged `@assumption` and listed in `FINDINGS.md`.
+A mutation check plants 25 defects in the stub and the suite catches all of them; beyond the assignment, a test checks that only the winning error is returned, and a `/write-api-test` skill (`.claude/skills/write-api-test/SKILL.md`) shows the next person how to add a test.
 
 ## Prerequisites
 
