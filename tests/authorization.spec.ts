@@ -94,5 +94,14 @@ test.describe('CANCEL: the creator or an admin', () => {
         await check(api, tasks, task, 'CANCEL', testCase);
       });
     }
+
+    // In the scenario above every non-admin user has a role (creator, assignee
+    // or pool member). Here the creator is the admin and the pool is
+    // [a-user1], so a-user3 is outside the pool, not the creator, and not
+    // an admin.
+    test(`from ${state}: a user outside the pool who is neither creator nor admin -> FORBIDDEN`, async ({ api, tasks }) => {
+      const task = await tasks.inState(state, { creator: A_ADMIN, pool: [A_USER1.id], worker: A_USER1 });
+      await check(api, tasks, task, 'CANCEL', { who: 'outsider', actor: A_USER3, allowed: false });
+    });
   }
 });
