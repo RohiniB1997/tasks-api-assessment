@@ -34,13 +34,24 @@
 
 ## Prerequisites
 
-- Node.js 20 or newer (developed on Node 22.23) and npm
+- Node.js 20 or newer (developed on Node 22.23) and npm. Check with `node -v`.
+  On an older Node, `npm test` fails with
+  `does not provide an export named 'parseArgs'`: install Node 22 from
+  [nodejs.org](https://nodejs.org) or with `brew install node@22`.
 - Nothing else. The tests use Playwright's HTTP client only, so there is **no
   need to run `npx playwright install`** (no browsers are used).
 
 ## How to Run
 
 ### Install
+
+```bash
+git clone https://github.com/RohiniB1997/tasks-api-assessment.git
+```
+
+```bash
+cd tasks-api-assessment
+```
 
 ```bash
 npm ci
