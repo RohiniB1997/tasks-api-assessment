@@ -87,8 +87,8 @@ Other commands:
 | Command | What it does |
 |---|---|
 | `npm run test:repeat` | Runs the suite 3 times back to back against one stub and lists any test whose outcome changed |
-| `npm run test:stress` | Runs every contract test 5 times at once on 8 workers (910 executions), while data piles up, and lists any test whose outcome changed |
-| `npm run test:mutation` | Plants 24 defects in copies of the stub, one at a time, and checks the suite fails for each (about 2 min) |
+| `npm run test:stress` | Runs every contract test 5 times at once on 8 workers (915 executions), while data piles up, and lists any test whose outcome changed |
+| `npm run test:mutation` | Plants 25 defects in copies of the stub, one at a time, and checks the suite fails for each (about 2 min) |
 | `npm run test:only` | `playwright test` on its own (starts or reuses the stub on port 4000) |
 | `npm run report` | Opens the HTML report of the last run |
 | `npm run typecheck` | Type-checks the stub, the tests and the scripts |
@@ -129,15 +129,15 @@ Nothing under `tests/` imports from `stub/`.
 
 ## Results
 
-- **Tests:** 189 passed, 0 failed, 0 skipped (each of the 3 runs in the committed sample report)
-- **Execution time:** about 4.4 s per run (4.39 to 4.56 s wall clock in the sample, including the stub's start-up; about 3.6 s of Playwright time). Per-test times are in `junit.xml`, and the 10 slowest are in `summary.json`.
+- **Tests:** 190 passed, 0 failed, 0 skipped (each of the 3 runs in the committed sample report)
+- **Execution time:** about 4.3 s per run (4.30 to 4.37 s wall clock in the sample, including the stub's start-up; about 3.6 s of Playwright time). Per-test times are in `junit.xml`, and the 10 slowest are in `summary.json`.
 - **Report:** `reports/sample/` holds a 3-run sample: `summary.json` plus `run-1/`, `run-2/`, `run-3/` with `junit.xml` and `results.json` each
-- **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 189/189 passed every time. Also `npm run test:stress`: 910 executions (182 contract tests × 5) on 8 workers, all passed.
+- **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 190/190 passed every time. Also `npm run test:stress`: 915 executions (183 contract tests × 5) on 8 workers, all passed.
 - **Flaky tests:** none. How I know:
   1. Same outcome for every test in 3 full runs (`summary.json` → `flakyTests: []`).
   2. Same outcome in all 5 copies of every contract test under `test:stress`. Here 8 workers run the copies at the same time and keep adding tasks, so a test that relied on order, timing or a clean database would fail at least once.
   3. The design avoids the usual causes. There are no sleeps. The stub's clock is strictly increasing, so "`updatedAt` moved forward" is deterministic. Every test makes its own tasks with unique names and refs. The pagination tests assert only what must hold while other tests are adding tasks: no task twice, the last page's `totalCount` equals the number walked, and each test's own tasks appear in creation order. The seed-reset tests run alone, after all other tests.
-- **Mutation check:** 24 out of 24 planted defects were caught (`npm run test:mutation`).
+- **Mutation check:** 25 out of 25 planted defects were caught (`npm run test:mutation`).
 
 ## Coverage
 
@@ -145,7 +145,7 @@ Nothing under `tests/` imports from `stub/`.
 |---|---|---|
 | task / tasks / createTask / transitionTask | Yes | All four, with full Task shape checks on every returned task (exact keys, types, enums, ISO timestamps, `closedAt` null unless final). Connection shape: `totalCount`, `edges.cursor`, `pageInfo`, and `endCursor` equal to the last edge's cursor. |
 | Error codes (BAD_REQUEST, NOT_FOUND, FORBIDDEN, CONFLICT) + HTTP 400 / 401 | Yes | Every error asserts HTTP 200, `data: null`, a non-empty `errors` array and `extensions.code`, never the message text. 401: missing, unknown, empty, scheme-less and wrong-scheme tokens. 400: four malformed bodies, sent byte for byte. |
-| Workflow and authorization | Yes | Full lifecycle with `assignee`, `updatedAt` and `closedAt` at each step. CANCEL from Open, InProgress and InReview, by the creator and by an admin. All 4 events on Done and Canceled. Every wrong-state event. Per event: the right user, the second pool member, a user outside the pool, and an admin (for CANCEL, in each of its three states). The assignee who is not the creator may not CANCEL. Empty-pool CLAIM. The order of checks, with two rules broken at once. A refused event leaves the task unchanged. |
+| Workflow and authorization | Yes | Full lifecycle with `assignee`, `updatedAt` and `closedAt` at each step. CANCEL from Open, InProgress and InReview, by the creator and by an admin. All 4 events on Done and Canceled. Every wrong-state event. Per event: the right user, the second pool member, a user outside the pool, and an admin (for CANCEL, in each of its three states). The assignee who is not the creator may not CANCEL. Empty-pool CLAIM. The order of checks, with two rules broken at once. Beyond the assignment: when several rules are broken, only the winning error is returned (one entry in `errors`). A refused event leaves the task unchanged. |
 | Tenant isolation | Yes | `task(id)` both ways, plus a task tenant B just created. `tasks` never lists another tenant's task. All 4 events on another tenant's task give NOT_FOUND and leave it unchanged. The foreign-task response matches the unknown-task response field for field (except the message). `createTask` with a cross-tenant pool. External refs reusable across tenants. |
 | Pagination | Yes | Walks every page with `first` 3, 7 and 50: each task exactly once, count equals `totalCount`, `createdAt` ascending, full pages except the last. `after` starts right after the cursor. Pages joined equal one bigger page. A task added mid-walk shows up once. Exact seed pages `[01,02] [03,04] [05,06] [08]`. Default page size 10. Filters. |
 | Boundaries | Yes | Name 0, 1, 100 and 101 characters, with and without padding, and whitespace-only. `first` 0, 1, 50, 51, -1, 2.5 and 1,000,000. Final states (every event refused). Last page `hasNextPage=false`, and its `endCursor` leads to an empty page. |

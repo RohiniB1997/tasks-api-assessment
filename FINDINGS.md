@@ -4,8 +4,8 @@ There is no real service, so every request in this file ran against the local
 stub (`npm run stub`, `http://127.0.0.1:4000/graphql`). The stub implements the
 contract and the whole suite passes against it, so I found **no defects in the
 stub itself**. To show the suite would catch them in a real service, I planted
-24 realistic defects in copies of the stub, one rule each
-(`npm run test:mutation`). The suite caught all 24.
+25 realistic defects in copies of the stub, one rule each
+(`npm run test:mutation`). The suite caught all 25.
 
 What follows are problems in the **contract**: places where two reasonable
 implementations would behave differently, or where following the contract
@@ -151,6 +151,7 @@ To leave them out of a run: `npm test -- -- --grep-invert @assumption`.
 | Q17 | Does a **rejected event** leave `updatedAt` unchanged? The contract only says successful changes update it. | Yes, a rejected request changes nothing. | `authorization`, `workflow` (task re-read and compared) |
 | Q18 | What is the **timestamp format and precision**? | ISO-8601 UTC with milliseconds, e.g. `2026-01-01T00:00:00.000Z`. Tests accept any ISO-8601 with an offset. | `expectTaskShape` |
 | Q19 | What happens when **two pool members CLAIM at the same moment**? | The first to arrive wins and the second gets `CONFLICT` (the stub serialises requests). Not tested concurrently. | `workflow` › `When a second user claims an already claimed task, then CONFLICT` (sequential only) |
+| Q20 | When a request **breaks several rules at once**, does `errors` hold only the winning error, or one per broken rule? The contract fixes which check wins, not what else is reported. | Only the winning error: exactly one entry. (Beyond the assignment: `expectError` only reads `errors[0]`, so without this test a service that also listed the losing checks would pass.) | `check-order` › `When a request breaks several rules at once, then errors holds exactly one error` |
 
 ## Places where the stub had to guess, and how the tests would expose a difference
 
@@ -163,6 +164,6 @@ To leave them out of a run: `npm test -- -- --grep-invert @assumption`.
   contract. Only the 7 tests in `seed-data.spec.ts` use it, and they skip
   (they do not fail) when it is missing. Every other test creates its own data
   and works on a service that has been used before.
-- **`@assumption` tests**: 14 tests across the specs. Each carries the tag,
+- **`@assumption` tests**: 21 tests across the specs. Each carries the tag,
   which shows in every report next to the test name, so a failure says straight
   away that it is a contract question and not necessarily a bug.

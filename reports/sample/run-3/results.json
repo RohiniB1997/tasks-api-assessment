@@ -167,12 +167,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 48,
+                      "duration": 56,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.720Z",
+                      "startTime": "2026-12-02T00:57:19.249Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -201,12 +201,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 39,
+                      "duration": 50,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.734Z",
+                      "startTime": "2026-12-02T00:57:19.248Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -235,12 +235,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 73,
+                      "duration": 64,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.702Z",
+                      "startTime": "2026-12-02T00:57:19.301Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -269,12 +269,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 61,
+                      "duration": 70,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.800Z",
+                      "startTime": "2026-12-02T00:57:19.241Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -303,12 +303,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 36,
+                      "duration": 31,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.810Z",
+                      "startTime": "2026-12-02T00:57:19.343Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -334,15 +334,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 46,
+                      "duration": 36,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.826Z",
+                      "startTime": "2026-12-02T00:57:19.359Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -376,15 +376,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 54,
+                      "duration": 41,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.837Z",
+                      "startTime": "2026-12-02T00:57:19.359Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -418,7 +418,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.858Z",
+                      "startTime": "2026-12-02T00:57:19.391Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -447,12 +447,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 71,
+                      "duration": 52,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.884Z",
+                      "startTime": "2026-12-02T00:57:19.407Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -478,15 +478,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 55,
+                      "duration": 39,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.906Z",
+                      "startTime": "2026-12-02T00:57:19.413Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -520,15 +520,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 45,
+                      "duration": 44,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.909Z",
+                      "startTime": "2026-12-02T00:57:19.417Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -557,12 +557,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 44,
+                      "duration": 49,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.923Z",
+                      "startTime": "2026-12-02T00:57:19.465Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -596,7 +596,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.974Z",
+                      "startTime": "2026-12-02T00:57:19.472Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -625,12 +625,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 46,
+                      "duration": 43,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.979Z",
+                      "startTime": "2026-12-02T00:57:19.488Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -664,15 +664,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 24,
+                      "duration": 22,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.979Z",
+                      "startTime": "2026-12-02T00:57:19.485Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -701,12 +701,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 48,
+                      "duration": 23,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:36.993Z",
+                      "startTime": "2026-12-02T00:57:19.517Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -732,15 +732,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
                       "duration": 24,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.016Z",
+                      "startTime": "2026-12-02T00:57:19.522Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -766,15 +766,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 26,
+                      "duration": 31,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.026Z",
+                      "startTime": "2026-12-02T00:57:19.533Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -808,7 +808,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.039Z",
+                      "startTime": "2026-12-02T00:57:19.544Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -834,15 +834,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 16,
+                      "duration": 23,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.052Z",
+                      "startTime": "2026-12-02T00:57:19.551Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -868,15 +868,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 26,
+                      "duration": 22,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.054Z",
+                      "startTime": "2026-12-02T00:57:19.559Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -902,15 +902,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 27,
+                      "duration": 30,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.065Z",
+                      "startTime": "2026-12-02T00:57:19.580Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -936,15 +936,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 23,
+                      "duration": 33,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.077Z",
+                      "startTime": "2026-12-02T00:57:19.586Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -970,15 +970,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
                       "duration": 23,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.076Z",
+                      "startTime": "2026-12-02T00:57:19.595Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1004,15 +1004,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 33,
+                      "duration": 21,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.092Z",
+                      "startTime": "2026-12-02T00:57:19.607Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1041,12 +1041,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 22,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.107Z",
+                      "startTime": "2026-12-02T00:57:19.622Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1072,15 +1072,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 25,
+                      "duration": 30,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.108Z",
+                      "startTime": "2026-12-02T00:57:19.626Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1106,15 +1106,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 36,
+                      "duration": 30,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.109Z",
+                      "startTime": "2026-12-02T00:57:19.634Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1140,15 +1140,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 28,
+                      "duration": 22,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.137Z",
+                      "startTime": "2026-12-02T00:57:19.640Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1175,7 +1175,7 @@
         {
           "title": "Check order 1: invalid input wins (BAD_REQUEST)",
           "file": "check-order.spec.ts",
-          "line": 22,
+          "line": 23,
           "column": 6,
           "specs": [
             {
@@ -1191,15 +1191,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.140Z",
+                      "startTime": "2026-12-02T00:57:19.656Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1209,45 +1209,11 @@
               ],
               "id": "ae7aa76123a1310aae39-38bd3be563a6e5134b8d",
               "file": "check-order.spec.ts",
-              "line": 29,
+              "line": 30,
               "column": 5
             },
             {
               "title": "When the event is unknown and the task is another tenant's, then BAD_REQUEST",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.148Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-0fa62993d2d2aead6d18",
-              "file": "check-order.spec.ts",
-              "line": 29,
-              "column": 5
-            },
-            {
-              "title": "When the event is unknown and the task is Done, then BAD_REQUEST",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1267,7 +1233,41 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.159Z",
+                      "startTime": "2026-12-02T00:57:19.671Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-0fa62993d2d2aead6d18",
+              "file": "check-order.spec.ts",
+              "line": 30,
+              "column": 5
+            },
+            {
+              "title": "When the event is unknown and the task is Done, then BAD_REQUEST",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.675Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1277,11 +1277,367 @@
               ],
               "id": "ae7aa76123a1310aae39-8fe90160cf483639f09d",
               "file": "check-order.spec.ts",
-              "line": 29,
+              "line": 30,
               "column": 5
             },
             {
               "title": "When the event is in lower case, then BAD_REQUEST",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 6,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.678Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-840050991c9f73a6f629",
+              "file": "check-order.spec.ts",
+              "line": 42,
+              "column": 5
+            },
+            {
+              "title": "When the event is missing, then BAD_REQUEST",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.676Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-cbb1047e010cd2bfffcc",
+              "file": "check-order.spec.ts",
+              "line": 42,
+              "column": 5
+            },
+            {
+              "title": "When the taskId is missing, then BAD_REQUEST",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 6,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.693Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-4004053f4c727751bf24",
+              "file": "check-order.spec.ts",
+              "line": 42,
+              "column": 5
+            },
+            {
+              "title": "When the taskId is null, then BAD_REQUEST",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 7,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.695Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-0096b76481f9fd2c2db3",
+              "file": "check-order.spec.ts",
+              "line": 42,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Check order 2: a missing task wins over state and permission (NOT_FOUND)",
+          "file": "check-order.spec.ts",
+          "line": 48,
+          "column": 6,
+          "specs": [
+            {
+              "title": "When the task does not exist, then NOT_FOUND",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.698Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-0f9f0532ca99f8a331b1",
+              "file": "check-order.spec.ts",
+              "line": 49,
+              "column": 3
+            },
+            {
+              "title": "When an admin cancels another tenant's task, then NOT_FOUND",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.701Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-2a4ac519d6ba880e617c",
+              "file": "check-order.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "When an admin sends COMPLETE on another tenant's Done task, then NOT_FOUND (not CONFLICT)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 12,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.708Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-95db8c2d122b581afadc",
+              "file": "check-order.spec.ts",
+              "line": 57,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Check order 3: a wrong state wins over permission (CONFLICT)",
+          "file": "check-order.spec.ts",
+          "line": 62,
+          "column": 6,
+          "specs": [
+            {
+              "title": "When a non-assignee sends COMPLETE on a Done task, then CONFLICT (not FORBIDDEN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 9,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-d3f58b85ba9f18cb07c9",
+              "file": "check-order.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "When a user outside the pool sends SUBMIT_FOR_REVIEW on an Open task, then CONFLICT (not FORBIDDEN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.716Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-97fab3a3e83467f1d6cf",
+              "file": "check-order.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "When a user who is neither creator nor admin cancels a Canceled task, then CONFLICT (not FORBIDDEN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.716Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-107a8b0b9b49d744ea7e",
+              "file": "check-order.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "When a user outside the pool claims an InProgress task, then CONFLICT (not FORBIDDEN)",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1301,363 +1657,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.156Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-840050991c9f73a6f629",
-              "file": "check-order.spec.ts",
-              "line": 41,
-              "column": 5
-            },
-            {
-              "title": "When the event is missing, then BAD_REQUEST",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.162Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-cbb1047e010cd2bfffcc",
-              "file": "check-order.spec.ts",
-              "line": 41,
-              "column": 5
-            },
-            {
-              "title": "When the taskId is missing, then BAD_REQUEST",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 6,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.176Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-4004053f4c727751bf24",
-              "file": "check-order.spec.ts",
-              "line": 41,
-              "column": 5
-            },
-            {
-              "title": "When the taskId is null, then BAD_REQUEST",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.178Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-0096b76481f9fd2c2db3",
-              "file": "check-order.spec.ts",
-              "line": 41,
-              "column": 5
-            }
-          ]
-        },
-        {
-          "title": "Check order 2: a missing task wins over state and permission (NOT_FOUND)",
-          "file": "check-order.spec.ts",
-          "line": 47,
-          "column": 6,
-          "specs": [
-            {
-              "title": "When the task does not exist, then NOT_FOUND",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
-                      "status": "passed",
-                      "duration": 9,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.181Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-0f9f0532ca99f8a331b1",
-              "file": "check-order.spec.ts",
-              "line": 48,
-              "column": 3
-            },
-            {
-              "title": "When an admin cancels another tenant's task, then NOT_FOUND",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
-                      "status": "passed",
-                      "duration": 9,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.182Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-2a4ac519d6ba880e617c",
-              "file": "check-order.spec.ts",
-              "line": 52,
-              "column": 3
-            },
-            {
-              "title": "When an admin sends COMPLETE on another tenant's Done task, then NOT_FOUND (not CONFLICT)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.189Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-95db8c2d122b581afadc",
-              "file": "check-order.spec.ts",
-              "line": 56,
-              "column": 3
-            }
-          ]
-        },
-        {
-          "title": "Check order 3: a wrong state wins over permission (CONFLICT)",
-          "file": "check-order.spec.ts",
-          "line": 61,
-          "column": 6,
-          "specs": [
-            {
-              "title": "When a non-assignee sends COMPLETE on a Done task, then CONFLICT (not FORBIDDEN)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.192Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-d3f58b85ba9f18cb07c9",
-              "file": "check-order.spec.ts",
-              "line": 62,
-              "column": 3
-            },
-            {
-              "title": "When a user outside the pool sends SUBMIT_FOR_REVIEW on an Open task, then CONFLICT (not FORBIDDEN)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
-                      "status": "passed",
-                      "duration": 12,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.198Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-97fab3a3e83467f1d6cf",
-              "file": "check-order.spec.ts",
-              "line": 66,
-              "column": 3
-            },
-            {
-              "title": "When a user who is neither creator nor admin cancels a Canceled task, then CONFLICT (not FORBIDDEN)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
-                      "status": "passed",
-                      "duration": 18,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.200Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "ae7aa76123a1310aae39-107a8b0b9b49d744ea7e",
-              "file": "check-order.spec.ts",
-              "line": 71,
-              "column": 3
-            },
-            {
-              "title": "When a user outside the pool claims an InProgress task, then CONFLICT (not FORBIDDEN)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "contract",
-                  "projectName": "contract",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 18,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.203Z",
+                      "startTime": "2026-12-02T00:57:19.726Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1667,7 +1667,51 @@
               ],
               "id": "ae7aa76123a1310aae39-5b2faa9669043802c7c2",
               "file": "check-order.spec.ts",
-              "line": 76,
+              "line": 77,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Beyond the assignment: only the winning check is reported",
+          "file": "check-order.spec.ts",
+          "line": 87,
+          "column": 6,
+          "specs": [
+            {
+              "title": "When a request breaks several rules at once, then errors holds exactly one error: the winning one",
+              "ok": true,
+              "tags": [
+                "assumption"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "contract",
+                  "projectName": "contract",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T00:57:19.732Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae7aa76123a1310aae39-17886f771bcb1ca19044",
+              "file": "check-order.spec.ts",
+              "line": 88,
               "column": 3
             }
           ]
@@ -1700,15 +1744,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
                       "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.212Z",
+                      "startTime": "2026-12-02T00:57:19.744Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1734,15 +1778,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 10,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.223Z",
+                      "startTime": "2026-12-02T00:57:19.746Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1768,15 +1812,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.230Z",
+                      "startTime": "2026-12-02T00:57:19.756Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1802,15 +1846,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 13,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.234Z",
+                      "startTime": "2026-12-02T00:57:19.762Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1836,15 +1880,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.231Z",
+                      "startTime": "2026-12-02T00:57:19.764Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1870,15 +1914,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 12,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.248Z",
+                      "startTime": "2026-12-02T00:57:19.771Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1904,15 +1948,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 16,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.249Z",
+                      "startTime": "2026-12-02T00:57:19.773Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1938,15 +1982,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.251Z",
+                      "startTime": "2026-12-02T00:57:19.779Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1972,15 +2016,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.258Z",
+                      "startTime": "2026-12-02T00:57:19.783Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2006,15 +2050,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 10,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.266Z",
+                      "startTime": "2026-12-02T00:57:19.788Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2048,15 +2092,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 11,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.268Z",
+                      "startTime": "2026-12-02T00:57:19.794Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2084,15 +2128,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 19,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.279Z",
+                      "startTime": "2026-12-02T00:57:19.795Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2121,12 +2165,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.286Z",
+                      "startTime": "2026-12-02T00:57:19.800Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2154,15 +2198,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.290Z",
+                      "startTime": "2026-12-02T00:57:19.809Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2188,15 +2232,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.291Z",
+                      "startTime": "2026-12-02T00:57:19.816Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2224,15 +2268,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.296Z",
+                      "startTime": "2026-12-02T00:57:19.816Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2258,15 +2302,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.299Z",
+                      "startTime": "2026-12-02T00:57:19.823Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2294,15 +2338,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 10,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.312Z",
+                      "startTime": "2026-12-02T00:57:19.828Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2328,15 +2372,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.312Z",
+                      "startTime": "2026-12-02T00:57:19.829Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2365,12 +2409,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.313Z",
+                      "startTime": "2026-12-02T00:57:19.837Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2396,15 +2440,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.314Z",
+                      "startTime": "2026-12-02T00:57:19.840Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2438,7 +2482,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.327Z",
+                      "startTime": "2026-12-02T00:57:19.841Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2464,15 +2508,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
                       "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.328Z",
+                      "startTime": "2026-12-02T00:57:19.848Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2509,12 +2553,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.329Z",
+                      "startTime": "2026-12-02T00:57:19.852Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2540,15 +2584,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.331Z",
+                      "startTime": "2026-12-02T00:57:19.855Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2574,15 +2618,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.345Z",
+                      "startTime": "2026-12-02T00:57:19.859Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2608,15 +2652,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
                       "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.345Z",
+                      "startTime": "2026-12-02T00:57:19.864Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2642,15 +2686,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.349Z",
+                      "startTime": "2026-12-02T00:57:19.870Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2676,15 +2720,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.351Z",
+                      "startTime": "2026-12-02T00:57:19.872Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2713,12 +2757,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.362Z",
+                      "startTime": "2026-12-02T00:57:19.874Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2744,15 +2788,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.363Z",
+                      "startTime": "2026-12-02T00:57:19.882Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2781,12 +2825,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 15,
+                      "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.364Z",
+                      "startTime": "2026-12-02T00:57:19.885Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2812,15 +2856,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.365Z",
+                      "startTime": "2026-12-02T00:57:19.888Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2849,12 +2893,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.376Z",
+                      "startTime": "2026-12-02T00:57:19.895Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2880,15 +2924,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.377Z",
+                      "startTime": "2026-12-02T00:57:19.904Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2914,15 +2958,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 22,
+                      "duration": 27,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.384Z",
+                      "startTime": "2026-12-02T00:57:19.904Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2956,15 +3000,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 13,
+                      "duration": 20,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.388Z",
+                      "startTime": "2026-12-02T00:57:19.906Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2990,15 +3034,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 15,
+                      "duration": 16,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.393Z",
+                      "startTime": "2026-12-02T00:57:19.922Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3024,15 +3068,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
                       "duration": 16,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.395Z",
+                      "startTime": "2026-12-02T00:57:19.923Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3058,15 +3102,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 19,
+                      "duration": 21,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.408Z",
+                      "startTime": "2026-12-02T00:57:19.935Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3094,15 +3138,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 10,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.417Z",
+                      "startTime": "2026-12-02T00:57:19.938Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3133,12 +3177,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 18,
+                      "duration": 27,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.415Z",
+                      "startTime": "2026-12-02T00:57:19.948Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3184,12 +3228,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 790,
+                      "duration": 1115,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.424Z",
+                      "startTime": "2026-12-02T00:57:19.958Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3215,15 +3259,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 638,
+                      "duration": 852,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.439Z",
+                      "startTime": "2026-12-02T00:57:19.968Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3249,15 +3293,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 640,
+                      "duration": 781,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.444Z",
+                      "startTime": "2026-12-02T00:57:19.970Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3286,12 +3330,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 72,
+                      "duration": 107,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.446Z",
+                      "startTime": "2026-12-02T00:57:19.995Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3328,12 +3372,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 112,
+                      "duration": 118,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.528Z",
+                      "startTime": "2026-12-02T00:57:20.113Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3362,12 +3406,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 111,
+                      "duration": 150,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.648Z",
+                      "startTime": "2026-12-02T00:57:20.244Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3401,7 +3445,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:37.771Z",
+                      "startTime": "2026-12-02T00:57:20.406Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3432,12 +3476,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.088Z",
+                      "startTime": "2026-12-02T00:57:20.758Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3465,15 +3509,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.093Z",
+                      "startTime": "2026-12-02T00:57:20.771Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3510,12 +3554,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 56,
+                      "duration": 76,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.106Z",
+                      "startTime": "2026-12-02T00:57:20.786Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3544,12 +3588,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.112Z",
+                      "startTime": "2026-12-02T00:57:20.829Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3578,12 +3622,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 349,
+                      "duration": 265,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.130Z",
+                      "startTime": "2026-12-02T00:57:20.848Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3612,12 +3656,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.171Z",
+                      "startTime": "2026-12-02T00:57:20.870Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3646,12 +3690,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.183Z",
+                      "startTime": "2026-12-02T00:57:20.891Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3677,15 +3721,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.197Z",
+                      "startTime": "2026-12-02T00:57:20.897Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3719,7 +3763,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.210Z",
+                      "startTime": "2026-12-02T00:57:20.906Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3745,15 +3789,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.221Z",
+                      "startTime": "2026-12-02T00:57:20.911Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3792,12 +3836,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 62,
+                      "duration": 80,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.225Z",
+                      "startTime": "2026-12-02T00:57:20.925Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3825,15 +3869,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 56,
+                      "duration": 47,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.239Z",
+                      "startTime": "2026-12-02T00:57:20.926Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3864,12 +3908,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 34,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.266Z",
+                      "startTime": "2026-12-02T00:57:20.980Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3895,15 +3939,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.294Z",
+                      "startTime": "2026-12-02T00:57:21.005Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3946,15 +3990,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.306Z",
+                      "startTime": "2026-12-02T00:57:21.015Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3983,12 +4027,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 19,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.316Z",
+                      "startTime": "2026-12-02T00:57:21.021Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4017,12 +4061,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 19,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.313Z",
+                      "startTime": "2026-12-02T00:57:21.039Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4048,15 +4092,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 13,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.330Z",
+                      "startTime": "2026-12-02T00:57:21.054Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4082,15 +4126,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 15,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.337Z",
+                      "startTime": "2026-12-02T00:57:21.065Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4116,15 +4160,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.339Z",
+                      "startTime": "2026-12-02T00:57:21.073Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4153,12 +4197,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.351Z",
+                      "startTime": "2026-12-02T00:57:21.083Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4204,12 +4248,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.355Z",
+                      "startTime": "2026-12-02T00:57:21.090Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4238,12 +4282,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 18,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.357Z",
+                      "startTime": "2026-12-02T00:57:21.100Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4272,12 +4316,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.369Z",
+                      "startTime": "2026-12-02T00:57:21.107Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4311,7 +4355,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.373Z",
+                      "startTime": "2026-12-02T00:57:21.106Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4340,12 +4384,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 18,
+                      "duration": 15,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.382Z",
+                      "startTime": "2026-12-02T00:57:21.118Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4371,15 +4415,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 27,
+                      "duration": 33,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.382Z",
+                      "startTime": "2026-12-02T00:57:21.119Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4405,15 +4449,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.392Z",
+                      "startTime": "2026-12-02T00:57:21.123Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4439,15 +4483,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 17,
+                      "duration": 33,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.410Z",
+                      "startTime": "2026-12-02T00:57:21.122Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4481,15 +4525,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 28,
+                      "duration": 22,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.409Z",
+                      "startTime": "2026-12-02T00:57:21.139Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4515,15 +4559,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 22,
+                      "duration": 30,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.419Z",
+                      "startTime": "2026-12-02T00:57:21.141Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4549,15 +4593,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 13,
+                      "duration": 18,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.439Z",
+                      "startTime": "2026-12-02T00:57:21.160Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4583,15 +4627,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 18,
+                      "duration": 20,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.444Z",
+                      "startTime": "2026-12-02T00:57:21.166Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4617,15 +4661,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.452Z",
+                      "startTime": "2026-12-02T00:57:21.181Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4651,15 +4695,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 11,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.465Z",
+                      "startTime": "2026-12-02T00:57:21.188Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4685,15 +4729,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 10,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.470Z",
+                      "startTime": "2026-12-02T00:57:21.190Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4722,12 +4766,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.470Z",
+                      "startTime": "2026-12-02T00:57:21.193Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4756,12 +4800,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.482Z",
+                      "startTime": "2026-12-02T00:57:21.197Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4804,15 +4848,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
                       "duration": 4,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.491Z",
+                      "startTime": "2026-12-02T00:57:21.211Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4838,15 +4882,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 4,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.491Z",
+                      "startTime": "2026-12-02T00:57:21.213Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4872,15 +4916,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.498Z",
+                      "startTime": "2026-12-02T00:57:21.219Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4914,7 +4958,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.502Z",
+                      "startTime": "2026-12-02T00:57:21.223Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4943,12 +4987,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.505Z",
+                      "startTime": "2026-12-02T00:57:21.222Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -4974,15 +5018,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 3,
+                      "duration": 4,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.506Z",
+                      "startTime": "2026-12-02T00:57:21.226Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5010,15 +5054,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
                       "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.513Z",
+                      "startTime": "2026-12-02T00:57:21.235Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5052,15 +5096,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 14,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.515Z",
+                      "startTime": "2026-12-02T00:57:21.236Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5086,15 +5130,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.516Z",
+                      "startTime": "2026-12-02T00:57:21.240Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5120,15 +5164,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 4,
+                      "duration": 9,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.516Z",
+                      "startTime": "2026-12-02T00:57:21.242Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5154,15 +5198,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 4,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.527Z",
+                      "startTime": "2026-12-02T00:57:21.249Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5196,15 +5240,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 4,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.528Z",
+                      "startTime": "2026-12-02T00:57:21.249Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5230,15 +5274,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.529Z",
+                      "startTime": "2026-12-02T00:57:21.259Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5267,12 +5311,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 3,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.537Z",
+                      "startTime": "2026-12-02T00:57:21.260Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5301,12 +5345,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.539Z",
+                      "startTime": "2026-12-02T00:57:21.261Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5335,12 +5379,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 10,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.541Z",
+                      "startTime": "2026-12-02T00:57:21.264Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5366,15 +5410,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.549Z",
+                      "startTime": "2026-12-02T00:57:21.270Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5400,15 +5444,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.551Z",
+                      "startTime": "2026-12-02T00:57:21.273Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5434,15 +5478,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.561Z",
+                      "startTime": "2026-12-02T00:57:21.274Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5471,12 +5515,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.558Z",
+                      "startTime": "2026-12-02T00:57:21.279Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5502,15 +5546,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 15,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.567Z",
+                      "startTime": "2026-12-02T00:57:21.286Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5538,15 +5582,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.568Z",
+                      "startTime": "2026-12-02T00:57:21.286Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5589,15 +5633,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 47,
+                      "duration": 53,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.578Z",
+                      "startTime": "2026-12-02T00:57:21.293Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5631,15 +5675,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 16,
+                      "duration": 15,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.580Z",
+                      "startTime": "2026-12-02T00:57:21.299Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5665,15 +5709,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 18,
+                      "duration": 16,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.584Z",
+                      "startTime": "2026-12-02T00:57:21.308Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5699,15 +5743,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 19,
+                      "duration": 28,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.585Z",
+                      "startTime": "2026-12-02T00:57:21.313Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5733,15 +5777,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 22,
+                      "duration": 36,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.608Z",
+                      "startTime": "2026-12-02T00:57:21.324Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5767,15 +5811,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 24,
+                      "duration": 31,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.613Z",
+                      "startTime": "2026-12-02T00:57:21.337Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5801,15 +5845,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 30,
+                      "duration": 27,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.614Z",
+                      "startTime": "2026-12-02T00:57:21.350Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5843,15 +5887,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 15,
+                      "duration": 24,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.635Z",
+                      "startTime": "2026-12-02T00:57:21.355Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5877,15 +5921,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 9,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.641Z",
+                      "startTime": "2026-12-02T00:57:21.371Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5911,15 +5955,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 14,
+                      "duration": 21,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.644Z",
+                      "startTime": "2026-12-02T00:57:21.381Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5945,15 +5989,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 5,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.657Z",
+                      "startTime": "2026-12-02T00:57:21.386Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -5979,15 +6023,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13,
+                      "duration": 28,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.659Z",
+                      "startTime": "2026-12-02T00:57:21.386Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6016,12 +6060,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 7,
+                      "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.661Z",
+                      "startTime": "2026-12-02T00:57:21.388Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6047,15 +6091,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 14,
+                      "duration": 26,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.664Z",
+                      "startTime": "2026-12-02T00:57:21.400Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6081,15 +6125,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 6,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.673Z",
+                      "startTime": "2026-12-02T00:57:21.409Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6115,15 +6159,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 36,
+                      "duration": 25,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.678Z",
+                      "startTime": "2026-12-02T00:57:21.414Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6149,15 +6193,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 27,
+                      "duration": 24,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.680Z",
+                      "startTime": "2026-12-02T00:57:21.426Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6183,15 +6227,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 33,
+                      "duration": 31,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.686Z",
+                      "startTime": "2026-12-02T00:57:21.428Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6217,15 +6261,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 31,
+                      "duration": 36,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.687Z",
+                      "startTime": "2026-12-02T00:57:21.438Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6251,15 +6295,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 25,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.714Z",
+                      "startTime": "2026-12-02T00:57:21.453Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6285,15 +6329,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 25,
+                      "duration": 20,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.721Z",
+                      "startTime": "2026-12-02T00:57:21.457Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6319,15 +6363,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 23,
+                      "duration": 26,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.729Z",
+                      "startTime": "2026-12-02T00:57:21.468Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6353,15 +6397,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 22,
+                      "duration": 29,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.730Z",
+                      "startTime": "2026-12-02T00:57:21.482Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6398,12 +6442,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 15,
+                      "duration": 11,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.746Z",
+                      "startTime": "2026-12-02T00:57:21.488Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6429,15 +6473,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 19,
+                      "duration": 18,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.756Z",
+                      "startTime": "2026-12-02T00:57:21.486Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6463,15 +6507,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 29,
+                      "duration": 18,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.758Z",
+                      "startTime": "2026-12-02T00:57:21.504Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6497,15 +6541,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 30,
+                      "duration": 15,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.762Z",
+                      "startTime": "2026-12-02T00:57:21.509Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6531,15 +6575,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 35,
+                      "duration": 24,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.768Z",
+                      "startTime": "2026-12-02T00:57:21.513Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6565,15 +6609,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 26,
+                      "duration": 28,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.782Z",
+                      "startTime": "2026-12-02T00:57:21.521Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6599,15 +6643,15 @@
                   "projectName": "contract",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 20,
+                      "duration": 16,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T00:47:38.796Z",
+                      "startTime": "2026-12-02T00:57:21.532Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -6646,12 +6690,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 77,
+                  "duration": 58,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.174Z",
+                  "startTime": "2026-12-02T00:57:21.934Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6680,12 +6724,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 97,
+                  "duration": 90,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.288Z",
+                  "startTime": "2026-12-02T00:57:22.024Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6719,7 +6763,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.397Z",
+                  "startTime": "2026-12-02T00:57:22.123Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6748,12 +6792,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14,
+                  "duration": 18,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.417Z",
+                  "startTime": "2026-12-02T00:57:22.144Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6782,12 +6826,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 74,
+                  "duration": 83,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.440Z",
+                  "startTime": "2026-12-02T00:57:22.171Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6818,12 +6862,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 21,
+                  "duration": 20,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.521Z",
+                  "startTime": "2026-12-02T00:57:22.265Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6852,12 +6896,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 43,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T00:47:39.550Z",
+                  "startTime": "2026-12-02T00:57:22.292Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -6875,9 +6919,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-02T00:47:36.243Z",
-    "duration": 3377.791,
-    "expected": 189,
+    "startTime": "2026-12-02T00:57:18.732Z",
+    "duration": 3623.98,
+    "expected": 190,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
