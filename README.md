@@ -4,7 +4,7 @@
 **Language and test framework:** TypeScript + Playwright Test (API testing with the `request` fixture, no browser)
 **Stub tool:** a local Node `http` server running graphql-js (`stub/`)
 **Completion Date:** 2026-12-02
-**Total Time Spent:** 2 h 15 min, working with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
+**Total Time Spent:** 2 h 15 min, pair programming with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
 
 ## Approach
 
