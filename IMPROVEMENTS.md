@@ -1,47 +1,9 @@
 # Suggested quality improvements for the service team
 
-The first three are my main suggestions, each from a problem I actually hit
-while writing the suite. Four smaller ideas follow under "More ideas". Each
-has a short "in plain words" summary, then the detail.
+Three suggestions, each from something I ran into while testing this API.
+Each opens with a short "in plain words" summary, then the detail.
 
-## 1. Make the service testable without shared state
-
-**In plain words:** today every test shares one whiteboard (the seed data).
-If one test writes on it, the next test reads the wrong thing. Give each test
-run its own clean whiteboard.
-
-**Suggestion:** offer a test-only way to get a known starting point: either a
-seed/reset endpoint enabled only in test environments (like the stub's
-`POST /__admin/reset`), or, better, an endpoint that creates a throw-away
-tenant with its own users and tokens for each test run.
-
-**Why:** today the only fixed data is the shared seed. Any test that changes
-it (claims `task-01`, cancels `task-06`) breaks every other test and the next
-run. So this suite never touches seed tasks and checks seed numbers only behind
-a reset it may not have. Per-run tenants would let even the exact-count tests run in parallel
-against a shared staging environment, and clean up by dropping the tenant.
-
-## 2. Publish the schema and an error catalogue, and close the gaps in the contract
-
-**In plain words:** the rulebook has blank spots, and I had to guess in 14
-places. Write the missing rules down, so the service, its users and the tests
-all follow the same ones.
-
-**Suggestion:** publish the GraphQL SDL (including the `TaskFilter` fields) and
-a short error catalogue listing every code, when it is returned, and the
-body for HTTP 400 and 401. Settle the questions in `FINDINGS.md`, starting
-with:
-- `data: null` versus the GraphQL spec's `data: { field: null }` (F1)
-- a unique tie-break for pagination order and cursors (F2)
-- clamp or reject `first` out of range; invalid-cursor behaviour
-
-**Why:** 14 of the suite's 186 tests pin down behaviour the contract does
-not define. Each is a place where the service and its clients can disagree
-without anyone noticing. A published SDL also lets clients and this suite
-validate queries statically and run schema-diff checks in CI, so a breaking
-change (a renamed field, a removed enum value) is caught before release.
-
-## 3. Make failures traceable and changes auditable
+## 1. Keep receipts: make failures traceable and changes auditable
 
 **In plain words: keep receipts.** This whole service is about *who* is
 allowed to do *what*, yet it keeps no record of who actually did what. Today:
@@ -95,11 +57,7 @@ allowed to do *what*, yet it keeps no record of who actually did what. Today:
   itself, e.g. "after CANCEL by a-admin, the last history entry says
   `by: a-admin`", which checks *who* acted, not just the end result.
 
----
-
-# More ideas
-
-## 4. Say *which* field is wrong, not just "BAD_REQUEST"
+## 2. Say *which* field is wrong, not just "BAD_REQUEST"
 
 **In plain words:** today a form error says "something is wrong" but not
 *what*. Tell the user which box to fix.
@@ -127,7 +85,7 @@ once.
 was refused, so a name-length bug can't hide behind a pool error that happens
 to return the same code. Support needs no guesswork.
 
-## 5. Let a stuck task be handed over (UNCLAIM / REASSIGN)
+## 3. Let a stuck task be handed over (UNCLAIM / REASSIGN)
 
 **In plain words:** if the person working on a task goes on holiday or leaves,
 nobody else can finish it. Add a way to give the task back or hand it on.
@@ -147,46 +105,3 @@ records finished work as canceled and skews every report.
 which bypass every rule this suite checks. Both events fit the existing
 workflow table and are easy to test the same way (right user, wrong user,
 wrong state, other tenant).
-
-## 6. Make "create" safe to retry (idempotency key)
-
-**In plain words:** if the internet drops just after you press "create", you
-don't know whether it worked. Pressing again should not make a second copy.
-
-**Today:** a client that retries `createTask` after a timeout creates a
-duplicate task. The external-reference rule only catches this when the task
-has a reference. Without one, you silently get two identical tasks.
-
-**Suggestion:** accept an optional `Idempotency-Key` header (or a
-`clientMutationId` input field). The same key within, say, 24 hours returns the
-task created the first time instead of creating a new one:
-```
-POST /graphql   Idempotency-Key: 6c1e-...   -> creates task-42
-POST /graphql   Idempotency-Key: 6c1e-...   -> returns task-42 again, nothing new
-```
-
-**Why:** mobile clients, flaky networks and automatic retries in HTTP
-libraries make duplicate creates common in production. It is also simple to
-test: send the same request twice and assert one task and the same id.
-
-## 7. Offer a health check endpoint
-
-**In plain words:** give tools a simple "are you awake?" button, so they don't
-have to wait a fixed time and hope.
-
-**Today:** the contract has only `POST /graphql`, and the stub had to add
-`GET /health` so the test runner could poll for readiness instead of
-sleeping. A real service without one forces CI pipelines and load balancers to
-guess, usually with fixed sleeps, which make runs slow and flaky.
-
-**Suggestion:** a `GET /health` that needs no token and answers quickly:
-```json
-{ "status": "ok", "version": "1.4.2", "database": "ok" }
-```
-Optionally, split it into "alive" (the process is running) and "ready" (it can
-serve requests, e.g. the database is reachable).
-
-**Why:** CI can wait exactly as long as needed. Deployments can hold traffic
-until the service is ready, and monitoring can alert when it isn't. The
-`version` field also tells a test report exactly which build was tested.
-
