@@ -4,7 +4,7 @@
 **Language and test framework:** TypeScript + Playwright Test (API testing with the `request` fixture, no browser)
 **Stub tool:** a local Node `http` server running graphql-js (`stub/`)
 **Completion Date:** 2026-12-02
-**Total Time Spent:** 1 h 50 min, working with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
+**Total Time Spent:** 2 h 15 min, working with an AI assistant (see [Time Log](#time-log) and [Use of AI Tools](#use-of-ai-tools))
 
 ## Approach
 
@@ -167,7 +167,7 @@ IMPROVEMENTS.md        suggestions for the service team
 
 ## Time Log
 
-Total: **1 h 50 min**, working with an AI assistant (Claude Code). This is
+Total: **2 h 15 min**, working with an AI assistant (Claude Code). This is
 time spent directing, reviewing and correcting AI-assisted work, not typing
 everything by hand.
 
@@ -178,8 +178,8 @@ everything by hand.
 | Tests | 25 min |
 | Runner and report (incl. repeat, stress and mutation runs) | 15 min |
 | Findings, improvements and write-up | 25 min |
-| Final review: test naming, extra check-order test, test-writing skill | 25 min |
-| **Total** | **1 h 50 min** |
+| Final review: test naming, extra check-order test, test-writing skill, README | 50 min |
+| **Total** | **2 h 15 min** |
 
 ## Use of AI Tools
 
