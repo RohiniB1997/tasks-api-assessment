@@ -173,6 +173,7 @@ scripts/
   run-suite.ts         the one-command runner and metrics
   mutation-check.ts    plants defects in stub copies, checks the suite fails
 reports/sample/        committed sample report from a real 3-run execution
+.claude/skills/write-api-test/SKILL.md   how to write a new test (Claude Code: /write-api-test)
 FINDINGS.md            contract problems, questions, assumptions
 IMPROVEMENTS.md        suggestions for the service team
 ```
