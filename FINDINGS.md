@@ -68,8 +68,17 @@ All requests are `POST /graphql` with `Content-Type: application/json`.
 ### F3. A task can get stuck: nobody can move it on if its assignee leaves
 
 - **Steps to reproduce:**
-  1. `token-a-user1` claims a task with pool `["a-user1"]` (it becomes `InProgress`, assignee `a-user1`).
-  2. `token-a-admin` sends `SUBMIT_FOR_REVIEW` or `COMPLETE` on it.
+  1. Token `token-a-admin` creates a task with pool `["a-user1"]`:
+     ```json
+     { "query": "mutation ($input: CreateTaskInput!) { createTask(input: $input) { id state } }",
+       "variables": { "input": { "name": "Stuck task", "category": "BUG", "assigneePool": ["a-user1"] } } }
+     ```
+  2. Token `token-a-user1` claims it (it becomes `InProgress`, assignee `a-user1`), using the `id` from step 1:
+     ```json
+     { "query": "mutation ($input: TransitionTaskInput!) { transitionTask(input: $input) { state assignee } }",
+       "variables": { "input": { "taskId": "<id from step 1>", "event": "CLAIM" } } }
+     ```
+  3. Token `token-a-admin` sends the same mutation with `"event": "SUBMIT_FOR_REVIEW"` (or, later, `"COMPLETE"`).
 - **Expected** (contract, *Workflow*): `FORBIDDEN`, because these events are
   for "the `assignee` only".
 - **Actual:** `FORBIDDEN`, as the contract says. The problem is the contract:
@@ -82,7 +91,10 @@ All requests are `POST /graphql` with `Content-Type: application/json`.
 
 ### F4. HTTP 401 has no defined body or error code
 
-- **Steps to reproduce:** send any valid body with no `Authorization` header.
+- **Steps to reproduce:** send this body with **no** `Authorization` header (and again with `Authorization: Bearer token-nobody`):
+  ```json
+  { "query": "{ tasks(first: 1) { totalCount } }" }
+  ```
 - **Expected** (contract, *Responses*): HTTP 401. Nothing else is specified.
 - **Actual:** HTTP 401 with whatever body the implementation chooses. The stub
   returns `{ "data": null, "errors": [{ "extensions": { "code": "UNAUTHENTICATED" } }] }`,
@@ -94,7 +106,10 @@ All requests are `POST /graphql` with `Content-Type: application/json`.
 
 ### F5. The seed data cannot satisfy the `closedAt` rule as written
 
-- **Steps to reproduce** (token `token-a-admin`): read `task-04` (Done) or `task-05` (Canceled).
+- **Steps to reproduce** (token `token-a-admin`) on a freshly seeded service, read `task-04` (Done), then `task-05` (Canceled):
+  ```json
+  { "query": "query ($id: ID!) { task(id: $id) { id state closedAt } }", "variables": { "id": "task-04" } }
+  ```
 - **Expected** (contract, *Workflow*): "Done and Canceled ... both set
   `closedAt`". So `closedAt` must be non-null for these two seed tasks.
 - **Actual:** the seed JSON gives no `closedAt`, `createdAt` or `updatedAt`
