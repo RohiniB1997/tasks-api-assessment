@@ -8,11 +8,11 @@
 
 ## Approach
 
-The tests are organised as one Playwright spec per contract area (transport, `task`, `createTask`, workflow, authorization, order of checks, tenant isolation, pagination), and every test reads as one rule, `When <situation>, then <result>`, under a short area heading, with table-driven cases where only the input changes.
-Tests stay independent because each one creates the tasks it needs through the API (the `tasks` fixture), with unique names and refs, so the suite runs fully parallel on 4 workers in any order; seed tasks are only read, and the 7 exact-seed tests restore the seed and run alone, last.
-For teardown, the contract has no delete, so no test relies on a clean database, and each `npm test` starts a fresh in-memory stub and discards it at the end.
-Every expected value comes from `tests/support/contract.ts`, which copies the rules, users and seed data from the assignment, never from a response, and behaviour the contract leaves open is tagged `@assumption` and listed in `FINDINGS.md`.
-A mutation check plants 25 defects in the stub and the suite catches all of them; beyond the assignment, a test checks that only the winning error is returned, and a `/write-api-test` skill (`.claude/skills/write-api-test/SKILL.md`) shows the next person how to add a test.
+- The tests are organised as one Playwright spec per contract area (transport, `task`, `createTask`, workflow, authorization, order of checks, tenant isolation, pagination), and every test reads as one rule, `When <situation>, then <result>`, under a short area heading, with table-driven cases where only the input changes.
+- Tests stay independent because each one creates the tasks it needs through the API (the `tasks` fixture), with unique names and refs, so the suite runs fully parallel on 4 workers in any order; seed tasks are only read, and the 7 exact-seed tests restore the seed and run alone, last.
+- For teardown, the contract has no delete, so no test relies on a clean database, and each `npm test` starts a fresh in-memory stub and discards it at the end.
+- Every expected value comes from `tests/support/contract.ts`, which copies the rules, users and seed data from the assignment, never from a response, and behaviour the contract leaves open is tagged `@assumption` and listed in `FINDINGS.md`.
+- A mutation check plants 25 defects in the stub and the suite catches all of them; beyond the assignment, a test checks that only the winning error is returned, and a `/write-api-test` skill (`.claude/skills/write-api-test/SKILL.md`) shows the next person how to add a test.
 
 ## Prerequisites
 
@@ -174,8 +174,8 @@ everything by hand.
 | Activity | Time |
 |---|---|
 | Reading the contract, choosing language, framework and structure | 10 min |
-| Stub (first draft in Python, rebuilt in TypeScript) | 10 min |
-| Tests (first in Vitest, then moved to Playwright) | 25 min |
+| Stub | 10 min |
+| Tests | 25 min |
 | Runner and report (incl. repeat, stress and mutation runs) | 15 min |
 | Findings, improvements and write-up | 25 min |
 | Final review: test naming, extra check-order test, test-writing skill | 25 min |
