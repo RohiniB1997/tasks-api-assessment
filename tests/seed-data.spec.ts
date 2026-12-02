@@ -28,14 +28,14 @@ async function page(api: Api, user: User, args: ListArgs = {}): Promise<Connecti
 
 const ids = (connection: Connection) => connection.edges.map((edge) => edge.node.id);
 
-test('first=2 as token-a-admin -> task-01, task-02; totalCount 7; hasNextPage true (the contract example)', async ({ api }) => {
+test('When tenant A admin asks for first=2, then task-01 and task-02, totalCount 7, hasNextPage true (contract example)', async ({ api }) => {
   const connection = await page(api, A_ADMIN, { first: 2 });
   expect(ids(connection)).toEqual(['task-01', 'task-02']);
   expect(connection.totalCount, 'tenant A seed has 7 tasks').toBe(7);
   expect(connection.pageInfo.hasNextPage, '5 more tasks follow the first 2').toBe(true);
 });
 
-test('walking tenant A two at a time gives the seed order, task-07 skipped', async ({ api }) => {
+test('When tenant A walks two at a time, then the seed order is returned and task-07 is skipped', async ({ api }) => {
   const pages: Connection[] = [];
   let after: string | undefined;
   do {
@@ -48,20 +48,20 @@ test('walking tenant A two at a time gives the seed order, task-07 skipped', asy
   pages.forEach((p) => expect(p.totalCount).toBe(7));
 });
 
-test('default page holds all 7 tenant A tasks and no next page', async ({ api }) => {
+test('When first is left out, then all 7 tenant A tasks are returned and there is no next page', async ({ api }) => {
   const connection = expectData<Connection>(await api.execute(A_ADMIN, TASKS_DEFAULT_QUERY), 'tasks');
   expect(ids(connection)).toEqual(seedIdsOf('A'));
   expect(connection.pageInfo.hasNextPage).toBe(false);
 });
 
-test('tenant B sees exactly one task: task-07', async ({ api }) => {
+test('When tenant B lists tasks, then only task-07 is returned', async ({ api }) => {
   const connection = await page(api, B_ADMIN);
   expect(connection.totalCount).toBe(1);
   expect(ids(connection)).toEqual(['task-07']);
   expect(connection.pageInfo.hasNextPage).toBe(false);
 });
 
-test('every seed task is returned with its seeded values', async ({ api }) => {
+test('When each seed task is read, then it has its seeded values', async ({ api }) => {
   for (const seed of SEED_TASKS) {
     const reader = seed.tenantId === 'A' ? A_ADMIN : B_ADMIN;
     const task = expectData<Parameters<typeof expectTaskShape>[0]>(await api.getTask(reader, seed.id), 'task');
@@ -70,13 +70,13 @@ test('every seed task is returned with its seeded values', async ({ api }) => {
   }
 });
 
-test('filter state=Open -> task-01, task-06, task-08 (totalCount counts the filtered set)', ASSUMPTION, async ({ api }) => {
+test('When filtering by state=Open, then task-01, task-06 and task-08 are returned (totalCount 3)', ASSUMPTION, async ({ api }) => {
   const connection = await page(api, A_ADMIN, { filter: { state: 'Open' } });
   expect(connection.totalCount).toBe(3);
   expect(ids(connection)).toEqual(['task-01', 'task-06', 'task-08']);
 });
 
-test('the last page has hasNextPage false and its endCursor leads to an empty page', async ({ api }) => {
+test('When reading past the last page, then hasNextPage is false and the next page is empty', async ({ api }) => {
   const last = await page(api, A_ADMIN, { first: 7 });
   expect(last.pageInfo.hasNextPage, 'tenant A has exactly 7 tasks, so first=7 is the last page').toBe(false);
   const beyond = await page(api, A_ADMIN, { first: PAGE_SIZE_MAX, after: last.pageInfo.endCursor! });

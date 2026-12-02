@@ -8,37 +8,37 @@ import { uniqueSuffix } from './support/tasks';
 /** Seed tasks in a final state: no test can change them, so reading them is safe in parallel. */
 const IMMUTABLE_SEED_TASKS = SEED_TASKS.filter((task) => task.state === 'Done' || task.state === 'Canceled');
 
-test.describe('task(id)', () => {
+test.describe('Read one task: task(id)', () => {
   for (const seed of IMMUTABLE_SEED_TASKS) {
-    test(`returns seed task ${seed.id} with every field as seeded`, async ({ api }) => {
+    test(`When seed ${seed.id} is read, then every field matches the seed`, async ({ api }) => {
       const task = expectData<TaskDto>(await api.getTask(A_ADMIN, seed.id), 'task');
       expectTaskShape(task); // includes: Done and Canceled have a closedAt
       expect(task).toMatchObject({ ...seed, externalRefs: [] });
     });
   }
 
-  test('any user of the tenant can read a task they are not involved in', async ({ api, tasks }) => {
+  test('When a user reads a task they have no role on, then it is returned', async ({ api, tasks }) => {
     const created = await tasks.create(A_ADMIN, { assigneePool: [A_USER1.id] });
     const task = expectData<TaskDto>(await api.getTask(A_USER3, created.id), 'task');
     expectTaskShape(task);
     expect(task).toEqual(created);
   });
 
-  test('returns exactly what createTask returned', async ({ tasks }) => {
+  test('When a new task is read, then it equals what createTask returned', async ({ tasks }) => {
     const created = await tasks.create(A_USER1, { priority: 'LOW', externalRefs: [{ system: 'JIRA', reference: `R-${uniqueSuffix()}` }] });
     expect(await tasks.read(A_USER1, created.id)).toEqual(created);
   });
 
-  test('returns only the fields that were asked for', async ({ api }) => {
+  test('When only some fields are requested, then only those fields are returned', async ({ api }) => {
     const response = await api.execute(A_ADMIN, 'query ($id: ID!) { task(id: $id) { id state } }', { id: 'task-04' });
     expect(expectData(response, 'task')).toEqual({ id: 'task-04', state: 'Done' });
   });
 
-  test('unknown id -> NOT_FOUND', async ({ api }) => {
+  test('When the id does not exist, then NOT_FOUND', async ({ api }) => {
     expectError(await api.getTask(A_ADMIN, UNKNOWN_TASK_ID), NOT_FOUND);
   });
 
-  test('null id -> BAD_REQUEST', async ({ api }) => {
+  test('When the id is null, then BAD_REQUEST', async ({ api }) => {
     expectError(await api.getTask(A_ADMIN, null), BAD_REQUEST);
   });
 });

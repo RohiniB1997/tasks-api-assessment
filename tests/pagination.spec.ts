@@ -38,9 +38,9 @@ async function walk(api: Api, user: User, first: number, options: { filter?: Lis
 
 const idsOf = (pages: Connection[]) => pages.flatMap((p) => p.edges.map((edge) => edge.node.id));
 
-test.describe('walking every page', () => {
+test.describe('Pagination: walking every page', () => {
   for (const first of [3, 7, PAGE_SIZE_MAX]) {
-    test(`first=${first}: each task exactly once, count equals totalCount, createdAt ascending`, async ({ api, tasks }) => {
+    test(`When walking with first=${first}, then each task appears once, in createdAt order, and the count equals totalCount`, async ({ api, tasks }) => {
       const created = [await tasks.create(A_USER1), await tasks.create(A_USER1), await tasks.create(A_USER1)];
       const pages = await walk(api, A_ADMIN, first);
       const ids = idsOf(pages);
@@ -60,7 +60,7 @@ test.describe('walking every page', () => {
     });
   }
 
-  test('first=1 over a short run: one task per page, in seed order', async ({ api }) => {
+  test('When walking with first=1, then each page holds one task, in seed order', async ({ api }) => {
     const pages: Connection[] = [];
     let after: string | undefined;
     for (let i = 0; i < 4; i++) {
@@ -72,21 +72,21 @@ test.describe('walking every page', () => {
   });
 });
 
-test.describe('cursor semantics', () => {
-  test('after=<cursor> starts with the task right after that cursor', async ({ api }) => {
+test.describe('Pagination: cursors', () => {
+  test('When after=<cursor> is sent, then the page starts right after that task', async ({ api }) => {
     const reference = await page(api, A_ADMIN, { first: 4 });
     const fromSecond = await page(api, A_ADMIN, { first: 2, after: reference.edges[1]!.cursor });
     expect(fromSecond.edges.map((e) => e.node.id)).toEqual(reference.edges.slice(2, 4).map((e) => e.node.id));
   });
 
-  test('pages joined together equal one bigger page', async ({ api }) => {
+  test('When two pages of 3 are joined, then they equal one page of 6', async ({ api }) => {
     const big = await page(api, A_ADMIN, { first: 6 });
     const first = await page(api, A_ADMIN, { first: 3 });
     const second = await page(api, A_ADMIN, { first: 3, after: first.pageInfo.endCursor! });
     expect(idsOf([first, second])).toEqual(idsOf([big]));
   });
 
-  test('a task created after the walk started appears on a later page, exactly once', async ({ api, tasks }) => {
+  test('When a task is created during a walk, then it appears on a later page exactly once', async ({ api, tasks }) => {
     const first = await page(api, A_ADMIN, { first: 2 });
     const late = await tasks.create(A_USER1);
     const rest = idsOf(await walk(api, A_ADMIN, PAGE_SIZE_MAX, { after: first.pageInfo.endCursor! }));
@@ -96,18 +96,18 @@ test.describe('cursor semantics', () => {
   });
 
   const invalidCursors = [
-    { name: 'garbage', after: 'not-a-cursor!!' },
-    { name: 'empty string', after: '' },
+    { name: 'random text', after: 'not-a-cursor!!' },
+    { name: 'an empty string', after: '' },
   ];
   for (const { name, after } of invalidCursors) {
-    test(`invalid cursor (${name}) -> BAD_REQUEST`, ASSUMPTION, async ({ api }) => {
+    test(`When the cursor is ${name}, then BAD_REQUEST`, ASSUMPTION, async ({ api }) => {
       expectError(await api.listTasks(A_ADMIN, { first: 2, after }), BAD_REQUEST);
     });
   }
 });
 
-test.describe('first: default 10, allowed 1-50', () => {
-  test(`omitting first returns ${PAGE_SIZE_DEFAULT} tasks when more exist`, async ({ api, tasks }) => {
+test.describe('Pagination: page size (first: default 10, allowed 1-50)', () => {
+  test(`When first is left out, then ${PAGE_SIZE_DEFAULT} tasks are returned`, async ({ api, tasks }) => {
     const { totalCount } = await page(api, A_ADMIN, { first: 1 });
     for (let i = totalCount; i <= PAGE_SIZE_DEFAULT; i++) await tasks.create(A_USER1);
 
@@ -118,7 +118,7 @@ test.describe('first: default 10, allowed 1-50', () => {
   });
 
   for (const first of [PAGE_SIZE_MIN, PAGE_SIZE_MAX]) {
-    test(`first=${first} is accepted and caps the page size`, async ({ api }) => {
+    test(`When first=${first}, then at most ${first} tasks are returned`, async ({ api }) => {
       const connection = await page(api, A_ADMIN, { first });
       expect(connection.edges.length).toBe(Math.min(first, connection.totalCount));
       expect(connection.pageInfo.hasNextPage).toBe(connection.totalCount > first);
@@ -127,24 +127,24 @@ test.describe('first: default 10, allowed 1-50', () => {
 
   const outOfRange = [
     { name: 'zero', first: 0 },
-    { name: 'one above the maximum', first: PAGE_SIZE_MAX + 1 },
+    { name: 'above the maximum', first: PAGE_SIZE_MAX + 1 },
     { name: 'negative', first: -1 },
     { name: 'very large', first: 1_000_000 },
-    { name: 'not an integer', first: 2.5 },
+    { name: 'not a whole number', first: 2.5 },
   ];
   for (const { name, first } of outOfRange) {
-    test(`first ${name} (${first}) -> BAD_REQUEST`, async ({ api }) => {
+    test(`When first is ${name} (${first}), then BAD_REQUEST`, async ({ api }) => {
       expectError(await api.listTasks(A_ADMIN, { first }), BAD_REQUEST);
     });
   }
 });
 
-test.describe('filter (assumed fields: state, category, priority)', () => {
+test.describe('Pagination: filter (assumed fields: state, category, priority)', () => {
   // Category and priority never change after creation, so a walk stays
   // consistent while other tests run. State filters are in seed-data.spec.ts.
   const filters = [{ category: 'REQUEST' }, { priority: 'HIGH' }, { category: 'BUG', priority: 'LOW' }];
   for (const filter of filters) {
-    test(`filter ${JSON.stringify(filter)}: every node matches, and the walk gives totalCount tasks`, ASSUMPTION, async ({ api, tasks }) => {
+    test(`When filtering by ${JSON.stringify(filter)}, then every task matches and the count equals totalCount`, ASSUMPTION, async ({ api, tasks }) => {
       const own = await tasks.create(A_USER1, { category: 'REQUEST', priority: 'HIGH' });
       const pages = await walk(api, A_ADMIN, 3, { filter });
       const nodes = pages.flatMap((p) => p.edges.map((edge) => edge.node));
@@ -155,7 +155,7 @@ test.describe('filter (assumed fields: state, category, priority)', () => {
     });
   }
 
-  test('invalid filter value -> BAD_REQUEST', async ({ api }) => {
+  test('When a filter value is invalid, then BAD_REQUEST', async ({ api }) => {
     expectError(await api.listTasks(A_ADMIN, { filter: { state: 'Closed' } }), BAD_REQUEST);
   });
 });

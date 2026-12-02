@@ -19,61 +19,61 @@ import {
 import { test } from './support/fixtures';
 import { TRANSITION_TASK_MUTATION } from './support/operations';
 
-test.describe('1. input validity is checked first', () => {
+test.describe('Check order 1: invalid input wins (BAD_REQUEST)', () => {
   const unknownEvent = [
-    { name: 'unknown event on an unknown task', taskId: UNKNOWN_TASK_ID },
-    { name: "unknown event on another tenant's task", taskId: TENANT_B_TASK.id },
-    { name: 'unknown event on a Done task', taskId: SEED_DONE_TASK.id },
+    { name: 'the event is unknown and the task does not exist', taskId: UNKNOWN_TASK_ID },
+    { name: "the event is unknown and the task is another tenant's", taskId: TENANT_B_TASK.id },
+    { name: 'the event is unknown and the task is Done', taskId: SEED_DONE_TASK.id },
   ];
   for (const { name, taskId } of unknownEvent) {
-    test(`${name} -> BAD_REQUEST`, async ({ api }) => {
+    test(`When ${name}, then BAD_REQUEST`, async ({ api }) => {
       expectError(await api.transitionTask(A_ADMIN, taskId, 'REOPEN'), BAD_REQUEST);
     });
   }
 
   const badInput = [
-    { name: 'event in lower case', input: { taskId: SEED_DONE_TASK.id, event: 'claim' } },
-    { name: 'event missing', input: { taskId: SEED_DONE_TASK.id } },
-    { name: 'taskId missing', input: { event: 'CLAIM' } },
-    { name: 'taskId null', input: { taskId: null, event: 'CLAIM' } },
+    { name: 'the event is in lower case', input: { taskId: SEED_DONE_TASK.id, event: 'claim' } },
+    { name: 'the event is missing', input: { taskId: SEED_DONE_TASK.id } },
+    { name: 'the taskId is missing', input: { event: 'CLAIM' } },
+    { name: 'the taskId is null', input: { taskId: null, event: 'CLAIM' } },
   ];
   for (const { name, input } of badInput) {
-    test(`${name} -> BAD_REQUEST`, async ({ api }) => {
+    test(`When ${name}, then BAD_REQUEST`, async ({ api }) => {
       expectError(await api.execute(A_ADMIN, TRANSITION_TASK_MUTATION, { input }), BAD_REQUEST);
     });
   }
 });
 
-test.describe('2. existence is checked before state and permission', () => {
-  test('unknown task with a valid event -> NOT_FOUND', async ({ api }) => {
+test.describe('Check order 2: a missing task wins over state and permission (NOT_FOUND)', () => {
+  test('When the task does not exist, then NOT_FOUND', async ({ api }) => {
     expectError(await api.transitionTask(A_ADMIN, UNKNOWN_TASK_ID, 'CANCEL'), NOT_FOUND);
   });
 
-  test("another tenant's task, by an admin who could cancel it in their own tenant -> NOT_FOUND", async ({ api }) => {
+  test("When an admin cancels another tenant's task, then NOT_FOUND", async ({ api }) => {
     expectError(await api.transitionTask(B_ADMIN, SEED_DONE_TASK.id, 'CANCEL'), NOT_FOUND);
   });
 
-  test("another tenant's Done task with an event the state forbids -> NOT_FOUND, not CONFLICT", async ({ api }) => {
+  test("When an admin sends COMPLETE on another tenant's Done task, then NOT_FOUND (not CONFLICT)", async ({ api }) => {
     expectError(await api.transitionTask(B_ADMIN, SEED_DONE_TASK.id, 'COMPLETE'), NOT_FOUND);
   });
 });
 
-test.describe('3. state is checked before permission', () => {
-  test('COMPLETE on a Done task by someone who is not the assignee -> CONFLICT, not FORBIDDEN', async ({ api }) => {
+test.describe('Check order 3: a wrong state wins over permission (CONFLICT)', () => {
+  test('When a non-assignee sends COMPLETE on a Done task, then CONFLICT (not FORBIDDEN)', async ({ api }) => {
     expectError(await api.transitionTask(A_USER3, SEED_DONE_TASK.id, 'COMPLETE'), CONFLICT);
   });
 
-  test('SUBMIT_FOR_REVIEW on an Open task by a user outside the pool -> CONFLICT', async ({ api, tasks }) => {
+  test('When a user outside the pool sends SUBMIT_FOR_REVIEW on an Open task, then CONFLICT (not FORBIDDEN)', async ({ api, tasks }) => {
     const task = await tasks.inState('Open');
     expectError(await api.transitionTask(A_USER3, task.id, 'SUBMIT_FOR_REVIEW'), CONFLICT);
   });
 
-  test('CANCEL on a Canceled task by a user who is neither creator nor admin -> CONFLICT', async ({ api, tasks }) => {
+  test('When a user who is neither creator nor admin cancels a Canceled task, then CONFLICT (not FORBIDDEN)', async ({ api, tasks }) => {
     const task = await tasks.inState('Canceled', { creator: A_ADMIN });
     expectError(await api.transitionTask(A_USER3, task.id, 'CANCEL'), CONFLICT);
   });
 
-  test('CLAIM on an InProgress task by a user outside the pool -> CONFLICT', async ({ api, tasks }) => {
+  test('When a user outside the pool claims an InProgress task, then CONFLICT (not FORBIDDEN)', async ({ api, tasks }) => {
     const task = await tasks.inState('InProgress');
     expectError(await api.transitionTask(A_USER3, task.id, 'CLAIM'), CONFLICT);
   });

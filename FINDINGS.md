@@ -132,25 +132,25 @@ To leave them out of a run: `npm test -- -- --grep-invert @assumption`.
 
 | # | Question | Assumption in the stub | Pinned by |
 |---|---|---|---|
-| Q1 | Which wins when a request has **no valid token and a malformed body**: 401 or 400? | 401: authentication is checked before the body is parsed. | `transport` › `401 wins over a malformed body` |
-| Q2 | Is valid JSON that is **not a GraphQL request** (e.g. `{"hello":"world"}`, or an array) "malformed" (HTTP 400) or invalid input (HTTP 200 + `BAD_REQUEST`)? | 200 + `BAD_REQUEST`. Only bodies that do not parse as JSON get 400. | `transport` › `valid JSON that is not a GraphQL request` |
-| Q3 | Are GraphQL **syntax and validation errors** (unknown field, missing argument, wrong variable type) `BAD_REQUEST`? | Yes, all of them. | `transport` › `invalid GraphQL document` |
-| Q4 | May an **admin CLAIM** a task whose pool does not include them? The CLAIM rule names pool members only. | No: `FORBIDDEN`. Admin powers apply to `CANCEL` only. | `authorization` › `admin outside the pool` |
-| Q5 | May an **admin SUBMIT or COMPLETE** for an assignee? (see F3) | No: `FORBIDDEN`. | `authorization` › `an admin who is also the creator` |
-| Q6 | Is the **stored name trimmed**, or only trimmed for the length check? | Stored trimmed. | `create-task` › `stores the trimmed name` |
+| Q1 | Which wins when a request has **no valid token and a malformed body**: 401 or 400? | 401: authentication is checked before the body is parsed. | `transport` › `When the token is missing and the body is malformed, then HTTP 401` |
+| Q2 | Is valid JSON that is **not a GraphQL request** (e.g. `{"hello":"world"}`, or an array) "malformed" (HTTP 400) or invalid input (HTTP 200 + `BAD_REQUEST`)? | 200 + `BAD_REQUEST`. Only bodies that do not parse as JSON get 400. | `transport` › `When the body is valid JSON but not a GraphQL request, then HTTP 200 with BAD_REQUEST` |
+| Q3 | Are GraphQL **syntax and validation errors** (unknown field, missing argument, wrong variable type) `BAD_REQUEST`? | Yes, all of them. | `transport` › `When the query has a syntax error / asks for an unknown field ..., then HTTP 200 with BAD_REQUEST` |
+| Q4 | May an **admin CLAIM** a task whose pool does not include them? The CLAIM rule names pool members only. | No: `FORBIDDEN`. Admin powers apply to `CANCEL` only. | `authorization` › `When an admin outside the pool claims a task with a pool, then FORBIDDEN` |
+| Q5 | May an **admin SUBMIT or COMPLETE** for an assignee? (see F3) | No: `FORBIDDEN`. | `authorization` › `When an admin who created the task sends SUBMIT_FOR_REVIEW / COMPLETE, then FORBIDDEN` |
+| Q6 | Is the **stored name trimmed**, or only trimmed for the length check? | Stored trimmed. | `create-task` › `When the name is ... plus surrounding spaces, then the stored name is trimmed` |
 | Q7 | How is name **length counted**: UTF-16 units, code points, graphemes, or bytes? (An emoji is 2 UTF-16 units, 1 code point, 4 bytes.) | Unicode code points. Not tested beyond ASCII. | none yet |
 | Q8 | May `assigneePool` hold **duplicates**, or the creator? May it be changed after creation? | Duplicates are kept as sent. The creator may be in the pool. There is no update operation. | none |
-| Q9 | Is the **same external reference twice in one request** a `CONFLICT` or a `BAD_REQUEST`? | `CONFLICT`. | `create-task` › `the same pair twice inside one request` |
-| Q10 | Does a **Canceled or Done task keep its external references** reserved? | Yes, the pair stays taken. | `create-task` › `a pair held by a Canceled task` |
-| Q11 | Are external references **case-sensitive and trimmed**? Are empty strings allowed? | Case-sensitive and not trimmed. Empty or blank `system`/`reference` is `BAD_REQUEST`. | `create-task` › `external ref without reference` |
-| Q12 | Is `first` **outside 1-50** rejected, or clamped to the nearest limit? | Rejected with `BAD_REQUEST`. | `pagination` › `first ... -> BAD_REQUEST` |
-| Q13 | What does an **invalid, empty or tampered cursor** return? And a cursor that came from another tenant's list? | Invalid or empty: `BAD_REQUEST`. Cursors encode a position only, so a foreign cursor works as a position and reveals nothing. | `pagination` › `invalid cursor` |
-| Q14 | What fields does **`filter`** take? Does `totalCount` count the filtered set or all tasks? | `state`, `category`, `priority` (exact match, combined with AND). `totalCount` counts the filtered set. | `pagination` › `filter ...` |
+| Q9 | Is the **same external reference twice in one request** a `CONFLICT` or a `BAD_REQUEST`? | `CONFLICT`. | `create-task` › `When the same pair appears twice in one request, then CONFLICT` |
+| Q10 | Does a **Canceled or Done task keep its external references** reserved? | Yes, the pair stays taken. | `create-task` › `When the pair belongs to a Canceled task, then CONFLICT` |
+| Q11 | Are external references **case-sensitive and trimmed**? Are empty strings allowed? | Case-sensitive and not trimmed. Empty or blank `system`/`reference` is `BAD_REQUEST`. | `create-task` › `When an external ref has no reference, then BAD_REQUEST` |
+| Q12 | Is `first` **outside 1-50** rejected, or clamped to the nearest limit? | Rejected with `BAD_REQUEST`. | `pagination` › `When first is zero / above the maximum ..., then BAD_REQUEST` |
+| Q13 | What does an **invalid, empty or tampered cursor** return? And a cursor that came from another tenant's list? | Invalid or empty: `BAD_REQUEST`. Cursors encode a position only, so a foreign cursor works as a position and reveals nothing. | `pagination` › `When the cursor is random text / an empty string, then BAD_REQUEST` |
+| Q14 | What fields does **`filter`** take? Does `totalCount` count the filtered set or all tasks? | `state`, `category`, `priority` (exact match, combined with AND). `totalCount` counts the filtered set. | `pagination` › `When filtering by ..., then every task matches` |
 | Q15 | Is an **empty `taskId`** `BAD_REQUEST` or `NOT_FOUND`? | `BAD_REQUEST`. A missing or null `taskId` is `BAD_REQUEST` through the schema. | `check-order` (null and missing only) |
-| Q16 | Does **CANCEL clear the assignee**? | No, the assignee is kept, which records who was working on it. | `workflow` › `CANCEL does not change the assignee` |
+| Q16 | Does **CANCEL clear the assignee**? | No, the assignee is kept, which records who was working on it. | `workflow` › `When ... cancels from ..., then Canceled with closedAt set` (checks the assignee is kept) |
 | Q17 | Does a **rejected event** leave `updatedAt` unchanged? The contract only says successful changes update it. | Yes, a rejected request changes nothing. | `authorization`, `workflow` (task re-read and compared) |
 | Q18 | What is the **timestamp format and precision**? | ISO-8601 UTC with milliseconds, e.g. `2026-01-01T00:00:00.000Z`. Tests accept any ISO-8601 with an offset. | `expectTaskShape` |
-| Q19 | What happens when **two pool members CLAIM at the same moment**? | The first to arrive wins and the second gets `CONFLICT` (the stub serialises requests). Not tested concurrently. | `workflow` › `claiming twice` (sequential only) |
+| Q19 | What happens when **two pool members CLAIM at the same moment**? | The first to arrive wins and the second gets `CONFLICT` (the stub serialises requests). Not tested concurrently. | `workflow` › `When a second user claims an already claimed task, then CONFLICT` (sequential only) |
 
 ## Places where the stub had to guess, and how the tests would expose a difference
 

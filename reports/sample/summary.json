@@ -1,13 +1,13 @@
 {
-  "target": "http://127.0.0.1:44821",
-  "generatedAt": "2026-12-02T00:26:04.308Z",
+  "target": "http://127.0.0.1:40093",
+  "generatedAt": "2026-12-02T00:47:39.913Z",
   "workers": 4,
   "playwrightArgs": [],
   "runs": [
     {
       "run": 1,
       "exitCode": 0,
-      "wallClockSeconds": 4.558,
+      "wallClockSeconds": 4.537,
       "total": 189,
       "passed": 189,
       "failed": 0,
@@ -18,7 +18,7 @@
     {
       "run": 2,
       "exitCode": 0,
-      "wallClockSeconds": 4.433,
+      "wallClockSeconds": 4.419,
       "total": 189,
       "passed": 189,
       "failed": 0,
@@ -29,7 +29,7 @@
     {
       "run": 3,
       "exitCode": 0,
-      "wallClockSeconds": 4.385,
+      "wallClockSeconds": 4.064,
       "total": 189,
       "passed": 189,
       "failed": 0,
@@ -38,50 +38,50 @@
       "jsonReport": "reports/latest/run-3/results.json"
     }
   ],
-  "totalWallClockSeconds": 13.383,
+  "totalWallClockSeconds": 13.027,
   "allRunsPassed": true,
   "flakyTests": [],
   "flakinessVerdict": "No flaky tests: all 189 tests had the same outcome every time (3 executions each, 4 parallel workers, one long-running service).",
   "slowestTests": [
     {
-      "test": "pagination.spec.ts > walking every page > first=3: each task exactly once, count equals totalCount, createdAt ascending [contract]",
-      "meanMs": 1044
+      "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=3, then each task appears once, in createdAt order, and the count equals totalCount [contract]",
+      "meanMs": 821.333
     },
     {
-      "test": "pagination.spec.ts > walking every page > first=7: each task exactly once, count equals totalCount, createdAt ascending [contract]",
-      "meanMs": 774.333
+      "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=7, then each task appears once, in createdAt order, and the count equals totalCount [contract]",
+      "meanMs": 740.667
     },
     {
-      "test": "pagination.spec.ts > walking every page > first=50: each task exactly once, count equals totalCount, createdAt ascending [contract]",
-      "meanMs": 744
+      "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=50, then each task appears once, in createdAt order, and the count equals totalCount [contract]",
+      "meanMs": 601.333
     },
     {
-      "test": "pagination.spec.ts > cursor semantics > a task created after the walk started appears on a later page, exactly once [contract]",
-      "meanMs": 508
+      "test": "pagination.spec.ts > Pagination: cursors > When a task is created during a walk, then it appears on a later page exactly once [contract]",
+      "meanMs": 524
     },
     {
-      "test": "pagination.spec.ts > first: default 10, allowed 1-50 > first=50 is accepted and caps the page size [contract]",
-      "meanMs": 322.667
+      "test": "pagination.spec.ts > Pagination: page size (first: default 10, allowed 1-50) > When first=50, then at most 50 tasks are returned [contract]",
+      "meanMs": 386.667
     },
     {
-      "test": "pagination.spec.ts > cursor semantics > pages joined together equal one bigger page [contract]",
-      "meanMs": 120.667
-    },
-    {
-      "test": "authorization.spec.ts > CLAIM: a user in assigneePool, or any tenant user when the pool is empty > pool [a-user1, a-user2]: admin and creator outside the pool (admins are not in the CLAIM rule) -> FORBIDDEN [contract]",
+      "test": "pagination.spec.ts > Pagination: cursors > When two pages of 3 are joined, then they equal one page of 6 [contract]",
       "meanMs": 98.333
     },
     {
-      "test": "pagination.spec.ts > walking every page > first=1 over a short run: one task per page, in seed order [contract]",
-      "meanMs": 96
+      "test": "pagination.spec.ts > Pagination: cursors > When after=<cursor> is sent, then the page starts right after that task [contract]",
+      "meanMs": 96.333
     },
     {
-      "test": "seed-data.spec.ts > walking tenant A two at a time gives the seed order, task-07 skipped [seed]",
-      "meanMs": 95.333
+      "test": "seed-data.spec.ts > When tenant A walks two at a time, then the seed order is returned and task-07 is skipped [seed]",
+      "meanMs": 94.667
     },
     {
-      "test": "pagination.spec.ts > cursor semantics > after=<cursor> starts with the task right after that cursor [contract]",
-      "meanMs": 92
+      "test": "authorization.spec.ts > Permissions: CLAIM (pool members, or anyone in the tenant when the pool is empty) > When a user outside the pool claims a task with a pool, then FORBIDDEN [contract]",
+      "meanMs": 84.667
+    },
+    {
+      "test": "seed-data.spec.ts > When each seed task is read, then it has its seeded values [seed]",
+      "meanMs": 84.333
     }
   ]
 }

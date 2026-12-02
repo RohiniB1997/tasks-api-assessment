@@ -12,65 +12,65 @@ import { TASK_QUERY } from './support/operations';
 
 const validBody = JSON.stringify({ query: TASK_QUERY, variables: { id: 'task-01' } });
 
-test.describe('HTTP 401: missing or unknown token', () => {
+test.describe('Auth: a missing or unknown token returns HTTP 401', () => {
   const cases: { name: string; headers: Record<string, string> }[] = [
-    { name: 'no Authorization header', headers: {} },
-    { name: 'unknown token', headers: bearer('token-nobody') },
-    { name: 'empty bearer token', headers: { Authorization: 'Bearer ' } },
-    { name: 'token without the Bearer scheme', headers: { Authorization: 'token-a-admin' } },
-    { name: 'wrong scheme', headers: { Authorization: 'Basic token-a-admin' } },
-    { name: 'known token in different case', headers: bearer('TOKEN-A-ADMIN') },
+    { name: 'there is no Authorization header', headers: {} },
+    { name: 'the token is unknown', headers: bearer('token-nobody') },
+    { name: 'the bearer token is empty', headers: { Authorization: 'Bearer ' } },
+    { name: 'the token has no Bearer prefix', headers: { Authorization: 'token-a-admin' } },
+    { name: 'the scheme is Basic instead of Bearer', headers: { Authorization: 'Basic token-a-admin' } },
+    { name: 'a known token is sent in upper case', headers: bearer('TOKEN-A-ADMIN') },
   ];
   for (const { name, headers } of cases) {
-    test(`${name} -> 401`, async ({ api }) => {
+    test(`When ${name}, then HTTP 401`, async ({ api }) => {
       expectHttpStatus(await api.postRaw(validBody, headers), 401);
     });
   }
 
-  test('401 wins over a malformed body: auth is checked before parsing', ASSUMPTION, async ({ api }) => {
+  test('When the token is missing and the body is malformed, then HTTP 401 (auth is checked first)', ASSUMPTION, async ({ api }) => {
     expectHttpStatus(await api.postRaw('{not json', {}), 401);
   });
 });
 
-test.describe('HTTP 400: malformed JSON body', () => {
+test.describe('Body: malformed JSON returns HTTP 400', () => {
   const bodies = [
-    { name: 'truncated object', body: '{"query": "{ task(id: \\"task-01\\") { id } }"' },
-    { name: 'not JSON at all', body: 'query { tasks { totalCount } }' },
-    { name: 'empty body', body: '' },
-    { name: 'trailing comma', body: '{"query": "{ tasks { totalCount } }",}' },
+    { name: 'the JSON is cut off', body: '{"query": "{ task(id: \\"task-01\\") { id } }"' },
+    { name: 'the body is not JSON', body: 'query { tasks { totalCount } }' },
+    { name: 'the body is empty', body: '' },
+    { name: 'the JSON has a trailing comma', body: '{"query": "{ tasks { totalCount } }",}' },
   ];
   for (const { name, body } of bodies) {
-    test(`${name} -> 400`, async ({ api }) => {
+    test(`When ${name}, then HTTP 400`, async ({ api }) => {
       expectHttpStatus(await api.postRaw(body, bearer(A_ADMIN.token)), 400);
     });
   }
 });
 
-test.describe('HTTP 200 for everything else', () => {
+test.describe('Valid JSON: always HTTP 200, with errors in the body', () => {
   for (const user of ALL_USERS) {
-    test(`listed token is accepted: ${user.id}`, async ({ api }) => {
+    test(`When the token of ${user.id} is sent, then HTTP 200`, async ({ api }) => {
       const response = await api.execute(user, '{ tasks(first: 1) { totalCount } }');
       expect(response.status).toBe(200);
     });
   }
 
   const invalidDocuments = [
-    { name: 'GraphQL syntax error', query: '{ tasks( }' },
-    { name: 'unknown field', query: '{ tasks { totalCount colour } }' },
-    { name: 'unknown operation', query: '{ deleteEverything }' },
-    { name: 'missing required argument', query: '{ task { id } }' },
+    { name: 'the query has a syntax error', query: '{ tasks( }' },
+    { name: 'the query asks for an unknown field', query: '{ tasks { totalCount colour } }' },
+    { name: 'the query calls an unknown operation', query: '{ deleteEverything }' },
+    { name: 'a required argument is missing', query: '{ task { id } }' },
   ];
   for (const { name, query } of invalidDocuments) {
-    test(`invalid GraphQL document (${name}) -> 200 with BAD_REQUEST`, async ({ api }) => {
+    test(`When ${name}, then HTTP 200 with BAD_REQUEST`, async ({ api }) => {
       expectError(await api.execute(A_ADMIN, query), BAD_REQUEST);
     });
   }
 
-  test('wrong variable type -> 200 with BAD_REQUEST', async ({ api }) => {
+  test('When a variable has the wrong type, then HTTP 200 with BAD_REQUEST', async ({ api }) => {
     expectError(await api.execute(A_ADMIN, 'query ($n: Int) { tasks(first: $n) { totalCount } }', { n: 'ten' }), BAD_REQUEST);
   });
 
-  test('valid JSON that is not a GraphQL request -> 200 with BAD_REQUEST', ASSUMPTION, async ({ api }) => {
+  test('When the body is valid JSON but not a GraphQL request, then HTTP 200 with BAD_REQUEST', ASSUMPTION, async ({ api }) => {
     expectError(await api.postRaw(JSON.stringify({ hello: 'world' }), bearer(A_ADMIN.token)), BAD_REQUEST);
   });
 });

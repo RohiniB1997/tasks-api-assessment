@@ -22,6 +22,12 @@ expected value comes from `tests/support/contract.ts`, which copies the rules,
 users and seed data from the assignment. No expected value is copied from a
 response. A mutation check proves the suite catches broken rules.
 
+**Test names.** Every test reads as one rule: `When <situation>, then <result>`,
+grouped under a short heading for the area. For example, under
+`Tenant isolation: changing another tenant's tasks`:
+`When another tenant's admin sends CANCEL, then NOT_FOUND and the task is unchanged`.
+A failing line in the report therefore says which rule broke.
+
 **Test data setup and teardown.** *Setup:* every test builds its own data
 through the API in its own body (the `tasks` fixture creates a task and drives
 it into the state it needs), with unique names and external references.

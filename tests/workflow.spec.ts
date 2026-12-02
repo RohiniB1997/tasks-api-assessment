@@ -20,8 +20,8 @@ import {
 } from './support/contract';
 import { expect, test } from './support/fixtures';
 
-test.describe('full lifecycle Open -> InProgress -> InReview -> Done', () => {
-  test('moves through every state, setting assignee, updatedAt and closedAt as the contract says', async ({ tasks }) => {
+test.describe('Workflow: full path Open -> InProgress -> InReview -> Done', () => {
+  test('When a task goes through every step, then assignee, updatedAt and closedAt are set as the contract says', async ({ tasks }) => {
     const open = await tasks.inState('Open', { pool: [A_USER1.id, A_USER2.id] });
     expect(open).toMatchObject({ state: 'Open', assignee: null, closedAt: null });
 
@@ -56,7 +56,7 @@ test.describe('full lifecycle Open -> InProgress -> InReview -> Done', () => {
   });
 });
 
-test.describe('CANCEL from each allowed state', () => {
+test.describe('Workflow: CANCEL from each allowed state', () => {
   const creator = A_USER2;
   const cancelers: { who: string; user: User }[] = [
     { who: 'the creator (not an admin)', user: creator },
@@ -65,7 +65,7 @@ test.describe('CANCEL from each allowed state', () => {
 
   for (const state of WORKFLOW.CANCEL.from) {
     for (const { who, user } of cancelers) {
-      test(`from ${state} by ${who} -> Canceled with closedAt`, async ({ tasks }) => {
+      test(`When ${who} cancels from ${state}, then Canceled with closedAt set`, async ({ tasks }) => {
         const before = await tasks.inState(state, { creator, worker: A_USER1, pool: [A_USER1.id] });
         const canceled = await tasks.move(before, user, 'CANCEL');
 
@@ -79,7 +79,7 @@ test.describe('CANCEL from each allowed state', () => {
   }
 });
 
-test.describe('final states: no further events', () => {
+test.describe('Workflow: Done and Canceled are final (CONFLICT)', () => {
   // For each event, the user who would be permitted if the state allowed it,
   // so the only reason left to refuse is the state (CONFLICT).
   const permittedOnSeedDone: Record<Event, User> = {
@@ -90,13 +90,13 @@ test.describe('final states: no further events', () => {
   };
 
   for (const event of EVENTS) {
-    test(`seed Done task-04: ${event} -> CONFLICT`, async ({ api, tasks }) => {
+    test(`When ${event} is sent on seed Done task-04, then CONFLICT`, async ({ api, tasks }) => {
       const before = await tasks.read(A_ADMIN, SEED_DONE_TASK.id);
       expectError(await api.transitionTask(permittedOnSeedDone[event], SEED_DONE_TASK.id, event), CONFLICT);
       expect(await tasks.read(A_ADMIN, SEED_DONE_TASK.id)).toEqual(before);
     });
 
-    test(`seed Canceled task-05: ${event} -> CONFLICT`, async ({ api }) => {
+    test(`When ${event} is sent on seed Canceled task-05, then CONFLICT`, async ({ api }) => {
       // task-05: created by a-user1, empty pool, no assignee.
       expectError(await api.transitionTask(A_USER1, SEED_CANCELED_TASK.id, event), CONFLICT);
     });
@@ -104,7 +104,7 @@ test.describe('final states: no further events', () => {
 
   for (const state of ['Done', 'Canceled'] as const) {
     for (const event of EVENTS) {
-      test(`fresh ${state} task: ${event} -> CONFLICT and the task is unchanged`, async ({ api, tasks }) => {
+      test(`When ${event} is sent on a new ${state} task, then CONFLICT and the task is unchanged`, async ({ api, tasks }) => {
         const task = await tasks.inState(state, { creator: A_ADMIN, worker: A_USER1 });
         const actor = event === 'CANCEL' ? A_ADMIN : A_USER1; // the permitted user for the event
         expectError(await api.transitionTask(actor, task.id, event), CONFLICT);
@@ -114,11 +114,11 @@ test.describe('final states: no further events', () => {
   }
 });
 
-test.describe('events not allowed from the current (non-final) state -> CONFLICT', () => {
+test.describe('Workflow: an event from the wrong state returns CONFLICT', () => {
   const liveStates: State[] = ['Open', 'InProgress', 'InReview'];
   for (const state of liveStates) {
     for (const event of EVENTS.filter((candidate) => !WORKFLOW[candidate].from.includes(state))) {
-      test(`${event} from ${state} -> CONFLICT, task unchanged`, async ({ api, tasks }) => {
+      test(`When ${event} is sent from ${state}, then CONFLICT and the task is unchanged`, async ({ api, tasks }) => {
         // a-user1 is the pool member and, once claimed, the assignee: permitted
         // for every non-CANCEL event, so the state is the only reason to refuse.
         const task = await tasks.inState(state, { worker: A_USER1 });
@@ -128,7 +128,7 @@ test.describe('events not allowed from the current (non-final) state -> CONFLICT
     }
   }
 
-  test('claiming twice: the second CLAIM -> CONFLICT and the first assignee stays', async ({ api, tasks }) => {
+  test('When a second user claims an already claimed task, then CONFLICT and the first assignee stays', async ({ api, tasks }) => {
     const task = await tasks.inState('Open', { pool: [A_USER1.id, A_USER2.id] });
     const claimed = await tasks.move(task, A_USER1, 'CLAIM');
     expectError(await api.transitionTask(A_USER2, task.id, 'CLAIM'), CONFLICT);
