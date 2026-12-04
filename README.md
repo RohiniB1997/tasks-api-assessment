@@ -12,7 +12,7 @@
 - Tests stay independent because each one creates the tasks it needs through the API (the `tasks` fixture), with unique names and refs, so the suite runs fully parallel on 4 workers in any order; seed tasks are only read, and the 7 exact-seed tests restore the seed and run alone, last.
 - For teardown, the contract has no delete, so no test relies on a clean database, and each `npm test` starts a fresh in-memory stub and discards it at the end.
 - Every expected value comes from `tests/support/contract.ts`, which copies the rules, users and seed data from the assignment, never from a response, and behaviour the contract leaves open is tagged `@assumption` and listed in `FINDINGS.md`.
-- A mutation check plants 25 defects in the stub and the suite catches all of them; beyond the assignment, a test checks that only the winning error is returned, and a `/write-api-test` skill (`.claude/skills/write-api-test/SKILL.md`) shows the next person how to add a test.
+- A mutation check plants 28 defects in the stub and the suite catches all of them; beyond the assignment, a test checks that only the winning error is returned, and a `/write-api-test` skill (`.claude/skills/write-api-test/SKILL.md`) shows the next person how to add a test.
 
 ## Prerequisites
 
@@ -74,8 +74,8 @@ Other commands:
 | Command | What it does |
 |---|---|
 | `npm run test:repeat` | Runs the suite 3 times back to back against one stub and lists any test whose outcome changed |
-| `npm run test:stress` | Runs every contract test 5 times at once on 8 workers (915 executions), while data piles up, and lists any test whose outcome changed |
-| `npm run test:mutation` | Plants 25 defects in copies of the stub, one at a time, and checks the suite fails for each (about 2 min) |
+| `npm run test:stress` | Runs every contract test 5 times at once on 8 workers (945 executions), while data piles up, and lists any test whose outcome changed |
+| `npm run test:mutation` | Plants 28 defects in copies of the stub, one at a time, and checks the suite fails for each (about 2 min) |
 | `npm run test:only` | `playwright test` on its own (starts or reuses the stub on port 4000) |
 | `npm run report` | Opens the HTML report of the last run |
 | `npm run typecheck` | Type-checks the stub, the tests and the scripts |
@@ -116,19 +116,19 @@ Nothing under `tests/` imports from `stub/`.
 
 ## Results
 
-- **Tests:** 190 passed, 0 failed, 0 skipped (each of the 3 runs in the committed sample report)
-- **Execution time:** about 4.3 s per run (4.30 to 4.37 s wall clock in the sample, including the stub's start-up; about 3.6 s of Playwright time). Per-test times are in `junit.xml`, and the 10 slowest are in `summary.json`.
-- **Run on my own machine:** a fresh `npm test` on my MacBook (macOS, Node 22): 190 passed, 0 failed, 0 skipped, 8.9 s wall clock. The timings above are from the sample report run on a Linux machine, so speed depends on the machine; the outcome does not.
+- **Tests:** 196 passed, 0 failed, 0 skipped (each of the 3 runs in the committed sample report)
+- **Execution time:** about 5 s per run (4.93 to 5.23 s wall clock in the sample, including the stub's start-up; about 4.1 s of Playwright time). Per-test times are in `junit.xml`, and the 10 slowest are in `summary.json`.
+- **Run on my own machine:** a fresh `npm test` on my MacBook (macOS, Node 22), before the last 6 edge-case tests were added: 190 passed, 0 failed, 0 skipped, 8.9 s wall clock. The timings above are from the sample report run on a Linux machine, so speed depends on the machine; the outcome does not.
 
   ![npm test on my MacBook: 190 passed, 0 failed, 0 skipped, 8.9 s](reports/sample/local-run-macbook.png)
 
 - **Report:** `reports/sample/` holds a 3-run sample: `summary.json` plus `run-1/`, `run-2/`, `run-3/` with `junit.xml` and `results.json` each
-- **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 190/190 passed every time. Also `npm run test:stress`: 915 executions (183 contract tests × 5) on 8 workers, all passed.
+- **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 196/196 passed every time. Also `npm run test:stress`: 945 executions (189 contract tests × 5) on 8 workers, all passed.
 - **Flaky tests:** none. How I know:
   1. Same outcome for every test in 3 full runs (`summary.json` → `flakyTests: []`).
   2. Same outcome in all 5 copies of every contract test under `test:stress`. Here 8 workers run the copies at the same time and keep adding tasks, so a test that relied on order, timing or a clean database would fail at least once.
   3. The design avoids the usual causes. There are no sleeps. The stub's clock is strictly increasing, so "`updatedAt` moved forward" is deterministic. Every test makes its own tasks with unique names and refs. The pagination tests assert only what must hold while other tests are adding tasks: no task twice, the last page's `totalCount` equals the number walked, and each test's own tasks appear in creation order. The seed-reset tests run alone, after all other tests.
-- **Mutation check:** 25 out of 25 planted defects were caught (`npm run test:mutation`).
+- **Mutation check:** 28 out of 28 planted defects were caught (`npm run test:mutation`).
 
 ## Coverage
 
@@ -136,10 +136,10 @@ Nothing under `tests/` imports from `stub/`.
 |---|---|---|
 | task / tasks / createTask / transitionTask | Yes | All four, with full Task shape checks on every returned task (exact keys, types, enums, ISO timestamps, `closedAt` null unless final). Connection shape: `totalCount`, `edges.cursor`, `pageInfo`, and `endCursor` equal to the last edge's cursor. |
 | Error codes (BAD_REQUEST, NOT_FOUND, FORBIDDEN, CONFLICT) + HTTP 400 / 401 | Yes | Every error asserts HTTP 200, `data: null`, a non-empty `errors` array and `extensions.code`, never the message text. 401: missing, unknown, empty, scheme-less and wrong-scheme tokens. 400: four malformed bodies, sent byte for byte. |
-| Workflow and authorization | Yes | Full lifecycle with `assignee`, `updatedAt` and `closedAt` at each step. CANCEL from Open, InProgress and InReview, by the creator and by an admin. All 4 events on Done and Canceled. Every wrong-state event. Per event: the right user, the second pool member, a user outside the pool, and an admin (for CANCEL, in each of its three states). The assignee who is not the creator may not CANCEL. Empty-pool CLAIM. The order of checks, with two rules broken at once. Beyond the assignment: when several rules are broken, only the winning error is returned (one entry in `errors`). A refused event leaves the task unchanged. |
-| Tenant isolation | Yes | `task(id)` both ways, plus a task tenant B just created. `tasks` never lists another tenant's task. All 4 events on another tenant's task give NOT_FOUND and leave it unchanged. The foreign-task response matches the unknown-task response field for field (except the message). `createTask` with a cross-tenant pool. External refs reusable across tenants. |
+| Workflow and authorization | Yes | Full lifecycle with `assignee`, `updatedAt` and `closedAt` at each step. CANCEL from Open, InProgress and InReview, by the creator and by an admin. All 4 events on Done and Canceled. Every wrong-state event. Per event: the right user, the second pool member, a user outside the pool, and an admin (for CANCEL, in each of its three states). The assignee who is not the creator may not CANCEL. Empty-pool CLAIM. The order of checks, with two rules broken at once. Beyond the assignment: when several rules are broken, only the winning error is returned (one entry in `errors`). A refused event leaves the task unchanged. Two simultaneous CLAIMs: exactly one wins. |
+| Tenant isolation | Yes | `task(id)` both ways, plus a task tenant B just created. `tasks` never lists another tenant's task. All 4 events on another tenant's task give NOT_FOUND and leave it unchanged. The foreign-task response matches the unknown-task response field for field (except the message). `createTask` with a cross-tenant pool. External refs reusable across tenants. A cursor taken from tenant A's list shows tenant B only its own tasks. |
 | Pagination | Yes | Walks every page with `first` 3, 7 and 50: each task exactly once, count equals `totalCount`, `createdAt` ascending, full pages except the last. `after` starts right after the cursor. Pages joined equal one bigger page. A task added mid-walk shows up once. Exact seed pages `[01,02] [03,04] [05,06] [08]`. Default page size 10. Filters. |
-| Boundaries | Yes | Name 0, 1, 100 and 101 characters, with and without padding, and whitespace-only. `first` 0, 1, 50, 51, -1, 2.5 and 1,000,000. Final states (every event refused). Last page `hasNextPage=false`, and its `endCursor` leads to an empty page. |
+| Boundaries | Yes | Name 0, 1, 100 and 101 characters, with and without padding, and whitespace-only. `first` 0, 1, 50, 51, -1, 2.5 and 1,000,000. Final states (every event refused). Last page `hasNextPage=false`, and its `endCursor` leads to an empty page. 100 and 101 emoji (characters, not UTF-16 units). Empty `taskId` and a blank external ref `system`. |
 
 ## Project layout
 
@@ -231,11 +231,11 @@ committed each step.
 
 ## What I Would Do Next
 
-- **Concurrency tests:** two pool members claiming at the same moment, and
-  parallel creates with the same external reference. Exactly one should succeed
-  and the other get `CONFLICT` (FINDINGS Q19).
-- **Unicode name lengths:** test emoji and combining characters at the
-  100-character boundary once the counting rule is settled (Q7).
+- **More concurrency tests:** two simultaneous claims are covered; next would be
+  parallel creates with the same external reference, where exactly one should
+  succeed and the other get `CONFLICT` (FINDINGS Q19).
+- **Combining characters in names:** emoji at the 100-character boundary are
+  covered; graphemes such as `e` + accent need the counting rule settled (Q7).
 - **Run against a real service in CI:** a GitHub Actions job running
   `npm ci && npm test` with `API_BASE_URL` pointing at staging, publishing
   `junit.xml` as a check, plus a nightly `test:stress` to track flakiness over

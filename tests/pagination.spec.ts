@@ -12,7 +12,7 @@
 
 import type { Api } from './support/api';
 import { expectConnectionShape, expectData, expectError, ms, type Connection } from './support/assertions';
-import { A_ADMIN, A_USER1, BAD_REQUEST, PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, PAGE_SIZE_MIN, seedIdsOf, type User } from './support/contract';
+import { A_ADMIN, A_USER1, B_ADMIN, BAD_REQUEST, PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, PAGE_SIZE_MIN, seedIdsOf, type User } from './support/contract';
 import { ASSUMPTION, expect, test } from './support/fixtures';
 import { TASKS_DEFAULT_QUERY, type ListArgs } from './support/operations';
 
@@ -93,6 +93,12 @@ test.describe('Pagination: cursors', () => {
     const all = [...idsOf([first]), ...rest];
     expect(new Set(all).size, 'no task twice across the two parts of the walk').toBe(all.length);
     expect(rest.filter((id) => id === late.id)).toHaveLength(1);
+  });
+
+  test("When tenant B pages with a cursor taken from tenant A's list, then only tenant B tasks come back", ASSUMPTION, async ({ api }) => {
+    const aPage = await page(api, A_ADMIN, { first: 3 });
+    const bPage = await page(api, B_ADMIN, { first: PAGE_SIZE_MAX, after: aPage.pageInfo.endCursor! });
+    bPage.edges.forEach((edge) => expect(edge.node.tenantId, `tenant B was shown ${edge.node.id}`).toBe('B'));
   });
 
   const invalidCursors = [

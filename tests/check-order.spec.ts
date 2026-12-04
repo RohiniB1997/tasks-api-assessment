@@ -45,6 +45,10 @@ test.describe('Check order 1: invalid input wins (BAD_REQUEST)', () => {
   }
 });
 
+test('When the taskId is an empty string, then BAD_REQUEST (not NOT_FOUND)', ASSUMPTION, async ({ api }) => {
+  expectError(await api.transitionTask(A_ADMIN, '', 'CANCEL'), BAD_REQUEST);
+});
+
 test.describe('Check order 2: a missing task wins over state and permission (NOT_FOUND)', () => {
   test('When the task does not exist, then NOT_FOUND', async ({ api }) => {
     expectError(await api.transitionTask(A_ADMIN, UNKNOWN_TASK_ID, 'CANCEL'), NOT_FOUND);

@@ -1,15 +1,15 @@
 {
-  "target": "http://127.0.0.1:36395",
-  "generatedAt": "2026-12-02T00:57:22.634Z",
+  "target": "http://127.0.0.1:40391",
+  "generatedAt": "2026-12-04T15:06:27.769Z",
   "workers": 4,
   "playwrightArgs": [],
   "runs": [
     {
       "run": 1,
       "exitCode": 0,
-      "wallClockSeconds": 4.368,
-      "total": 190,
-      "passed": 190,
+      "wallClockSeconds": 4.931,
+      "total": 196,
+      "passed": 196,
       "failed": 0,
       "skipped": 0,
       "junitReport": "reports/latest/run-1/junit.xml",
@@ -18,9 +18,9 @@
     {
       "run": 2,
       "exitCode": 0,
-      "wallClockSeconds": 4.298,
-      "total": 190,
-      "passed": 190,
+      "wallClockSeconds": 5.23,
+      "total": 196,
+      "passed": 196,
       "failed": 0,
       "skipped": 0,
       "junitReport": "reports/latest/run-2/junit.xml",
@@ -29,59 +29,59 @@
     {
       "run": 3,
       "exitCode": 0,
-      "wallClockSeconds": 4.346,
-      "total": 190,
-      "passed": 190,
+      "wallClockSeconds": 4.932,
+      "total": 196,
+      "passed": 196,
       "failed": 0,
       "skipped": 0,
       "junitReport": "reports/latest/run-3/junit.xml",
       "jsonReport": "reports/latest/run-3/results.json"
     }
   ],
-  "totalWallClockSeconds": 13.017,
+  "totalWallClockSeconds": 15.106,
   "allRunsPassed": true,
   "flakyTests": [],
-  "flakinessVerdict": "No flaky tests: all 190 tests had the same outcome every time (3 executions each, 4 parallel workers, one long-running service).",
+  "flakinessVerdict": "No flaky tests: all 196 tests had the same outcome every time (3 executions each, 4 parallel workers, one long-running service).",
   "slowestTests": [
     {
       "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=3, then each task appears once, in createdAt order, and the count equals totalCount [contract]",
-      "meanMs": 1033
+      "meanMs": 1046.333
     },
     {
       "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=7, then each task appears once, in createdAt order, and the count equals totalCount [contract]",
-      "meanMs": 780
+      "meanMs": 971.333
     },
     {
       "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=50, then each task appears once, in createdAt order, and the count equals totalCount [contract]",
-      "meanMs": 662
+      "meanMs": 843
     },
     {
       "test": "pagination.spec.ts > Pagination: cursors > When a task is created during a walk, then it appears on a later page exactly once [contract]",
-      "meanMs": 509
+      "meanMs": 598.333
     },
     {
       "test": "pagination.spec.ts > Pagination: page size (first: default 10, allowed 1-50) > When first=50, then at most 50 tasks are returned [contract]",
-      "meanMs": 277.333
+      "meanMs": 407
     },
     {
       "test": "pagination.spec.ts > Pagination: cursors > When two pages of 3 are joined, then they equal one page of 6 [contract]",
-      "meanMs": 118
-    },
-    {
-      "test": "pagination.spec.ts > Pagination: cursors > When after=<cursor> is sent, then the page starts right after that task [contract]",
-      "meanMs": 102
+      "meanMs": 135.333
     },
     {
       "test": "pagination.spec.ts > Pagination: walking every page > When walking with first=1, then each page holds one task, in seed order [contract]",
-      "meanMs": 96.667
+      "meanMs": 108.333
     },
     {
-      "test": "seed-data.spec.ts > When tenant A walks two at a time, then the seed order is returned and task-07 is skipped [seed]",
-      "meanMs": 93.333
+      "test": "pagination.spec.ts > Pagination: cursors > When after=<cursor> is sent, then the page starts right after that task [contract]",
+      "meanMs": 107.667
     },
     {
-      "test": "authorization.spec.ts > Permissions: CLAIM (pool members, or anyone in the tenant when the pool is empty) > When a user outside the pool claims a task with a pool, then FORBIDDEN [contract]",
-      "meanMs": 88
+      "test": "authorization.spec.ts > Permissions: CLAIM (pool members, or anyone in the tenant when the pool is empty) > When an admin outside the pool claims a task with a pool, then FORBIDDEN [contract]",
+      "meanMs": 97
+    },
+    {
+      "test": "pagination.spec.ts > Pagination: page size (first: default 10, allowed 1-50) > When first is left out, then 10 tasks are returned [contract]",
+      "meanMs": 96
     }
   ]
 }

@@ -18,7 +18,7 @@ import {
   type State,
   type User,
 } from './support/contract';
-import { expect, test } from './support/fixtures';
+import { ASSUMPTION, expect, test } from './support/fixtures';
 
 test.describe('Workflow: full path Open -> InProgress -> InReview -> Done', () => {
   test('When a task goes through every step, then assignee, updatedAt and closedAt are set as the contract says', async ({ tasks }) => {
@@ -127,6 +127,18 @@ test.describe('Workflow: an event from the wrong state returns CONFLICT', () => 
       });
     }
   }
+
+  test('When two pool members CLAIM at the same moment, then exactly one wins and the other gets CONFLICT', ASSUMPTION, async ({ api, tasks }) => {
+    const task = await tasks.inState('Open', { pool: [A_USER1.id, A_USER2.id] });
+    const claimers = [A_USER1, A_USER2];
+    const responses = await Promise.all(claimers.map((user) => api.transitionTask(user, task.id, 'CLAIM')));
+    const succeeded = (i: number) => !(responses[i]!.body as { errors?: unknown[] }).errors?.length;
+
+    const winners = claimers.filter((_, i) => succeeded(i));
+    expect(winners.map((user) => user.id), 'exactly one of the two simultaneous claims may succeed').toHaveLength(1);
+    expectError(responses[claimers.findIndex((_, i) => !succeeded(i))]!, CONFLICT);
+    expect((await tasks.read(A_ADMIN, task.id)).assignee, 'the stored assignee is the winner').toBe(winners[0]!.id);
+  });
 
   test('When a second user claims an already claimed task, then CONFLICT and the first assignee stays', async ({ api, tasks }) => {
     const task = await tasks.inState('Open', { pool: [A_USER1.id, A_USER2.id] });

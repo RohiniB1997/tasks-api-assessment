@@ -114,6 +114,18 @@ test.describe('Create task: name length (1-100 characters after trimming)', () =
       expectError(await api.createTask(A_USER1, { name: value, category: 'BUG' }), BAD_REQUEST);
     });
   }
+
+  // An emoji is 1 character (code point) but 2 UTF-16 units, so a service that
+  // counts with JavaScript's string.length would halve the real limit.
+  const EMOJI = '\u{1F600}';
+  test(`When the name is ${NAME_MAX_LENGTH} emoji (${NAME_MAX_LENGTH * 2} UTF-16 units), then the task is created`, ASSUMPTION, async ({ tasks }) => {
+    const name = EMOJI.repeat(NAME_MAX_LENGTH);
+    expect((await tasks.create(A_USER1, { name })).name).toBe(name);
+  });
+
+  test(`When the name is ${NAME_MAX_LENGTH + 1} emoji, then BAD_REQUEST`, ASSUMPTION, async ({ api }) => {
+    expectError(await api.createTask(A_USER1, { name: EMOJI.repeat(NAME_MAX_LENGTH + 1), category: 'BUG' }), BAD_REQUEST);
+  });
 });
 
 test.describe('Create task: invalid input returns BAD_REQUEST', () => {
@@ -137,6 +149,10 @@ test.describe('Create task: invalid input returns BAD_REQUEST', () => {
       expectError(await api.createTask(A_USER1, input), BAD_REQUEST);
     });
   }
+
+  test('When an external ref has a blank system, then BAD_REQUEST', ASSUMPTION, async ({ api }) => {
+    expectError(await api.createTask(A_USER1, { ...base, externalRefs: [{ system: '   ', reference: uniqueSuffix() }] }), BAD_REQUEST);
+  });
 
   test('When a create is rejected, then no task is added', async ({ api, tasks }) => {
     const name = 'n'.repeat(NAME_MAX_LENGTH - 8) + uniqueSuffix() + 'X'; // 101 characters, unique
