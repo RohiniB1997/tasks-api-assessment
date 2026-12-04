@@ -120,7 +120,7 @@ Nothing under `tests/` imports from `stub/`.
 - **Execution time:** about 5 s per run (4.93 to 5.23 s wall clock in the sample, including the stub's start-up; about 4.1 s of Playwright time). Per-test times are in `junit.xml`, and the 10 slowest are in `summary.json`.
 - **Run on my own machine:** a fresh `npm test` on my MacBook (macOS, Node 22): 196 passed, 0 failed, 0 skipped, 6.5 s wall clock. The timings above are from the sample report run on a Linux machine, so speed depends on the machine; the outcome does not.
 
-  ![npm test on my MacBook: 196 passed, 0 failed, 0 skipped, 6.5 s](reports/sample/local-run-macbook.png)
+  ![npm test on my MacBook: 196 passed, 0 failed, 0 skipped, 6.5 s](reports/sample/local-run-macbook-196.png)
 
 - **Report:** `reports/sample/` holds a 3-run sample: `summary.json` plus `run-1/`, `run-2/`, `run-3/` with `junit.xml` and `results.json` each
 - **Repeat runs:** 3 runs back to back with `npm run test:repeat`: 196/196 passed every time. Also `npm run test:stress`: 945 executions (189 contract tests × 5) on 8 workers, all passed.
